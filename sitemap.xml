@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://www.ill-inc.net/cases/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -187,18 +187,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.ill-inc.net/column/contract-types-comparison</loc>
-    <lastmod>2026-03-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/rfp-development-request</loc>
-    <lastmod>2026-03-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.ill-inc.net/column/agile-minimalist-dev</loc>
     <lastmod>2026-03-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -217,12 +205,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.ill-inc.net/column/development-cost-market</loc>
-    <lastmod>2026-03-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.ill-inc.net/column/offshore-hybrid-development</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -231,12 +213,6 @@
   <url>
     <loc>https://www.ill-inc.net/column/new-service-success</loc>
     <lastmod>2026-04-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/new-service-development</loc>
-    <lastmod>2026-04-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -451,26 +427,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.ill-inc.net/column/system-development-cost-breakdown</loc>
-    <lastmod>2026-07-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.ill-inc.net/column/openai-api-pricing-comparison</loc>
     <lastmod>2026-07-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/how-to-choose-system-development-vendor</loc>
-    <lastmod>2026-07-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/rag-enterprise-search-development</loc>
-    <lastmod>2026-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -541,12 +499,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.ill-inc.net/column/system-development-requirements-definition-support</loc>
-    <lastmod>2026-08-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.ill-inc.net/column/009-logistics-matching-system-cost</loc>
     <lastmod>2026-08-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -573,18 +525,6 @@
   <url>
     <loc>https://www.ill-inc.net/column/014-non-it-smb-genai-business-efficiency</loc>
     <lastmod>2026-08-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/015-smb-system-development-cost-standard</loc>
-    <lastmod>2026-08-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.ill-inc.net/column/016-nocode-limitations-real-development-cost</loc>
-    <lastmod>2026-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
