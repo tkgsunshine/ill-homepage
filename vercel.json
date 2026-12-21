@@ -123,52 +123,52 @@
     },
     {
       "source": "/column/030-smb-system-development-cost-standard",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/030-smb-system-development-cost-standard.html",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/045-smb-system-development-cost-standard",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/045-smb-system-development-cost-standard.html",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/060-smb-system-development-cost-standard",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/060-smb-system-development-cost-standard.html",
-      "destination": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
       "permanent": true
     },
     {
       "source": "/column/031-nocode-limitations-real-development-cost",
-      "destination": "/column/016-nocode-limitations-real-development-cost",
+      "destination": "/column/nocode-vs-scratch",
       "permanent": true
     },
     {
       "source": "/column/031-nocode-limitations-real-development-cost.html",
-      "destination": "/column/016-nocode-limitations-real-development-cost",
+      "destination": "/column/nocode-vs-scratch",
       "permanent": true
     },
     {
       "source": "/column/046-nocode-limitations-real-development-cost",
-      "destination": "/column/016-nocode-limitations-real-development-cost",
+      "destination": "/column/nocode-vs-scratch",
       "permanent": true
     },
     {
       "source": "/column/046-nocode-limitations-real-development-cost.html",
-      "destination": "/column/016-nocode-limitations-real-development-cost",
+      "destination": "/column/nocode-vs-scratch",
       "permanent": true
     },
     {
@@ -349,6 +349,106 @@
     {
       "source": "/column/055-web-scraping-automation-marketing-leads.html",
       "destination": "/column/025-web-scraping-automation-marketing-leads",
+      "permanent": true
+    },
+    {
+      "source": "/column/development-cost-market",
+      "destination": "/column/083-web-system-development-cost-market-price",
+      "permanent": true
+    },
+    {
+      "source": "/column/development-cost-market.html",
+      "destination": "/column/083-web-system-development-cost-market-price",
+      "permanent": true
+    },
+    {
+      "source": "/column/system-development-cost-breakdown",
+      "destination": "/column/system-development-estimation-details",
+      "permanent": true
+    },
+    {
+      "source": "/column/system-development-cost-breakdown.html",
+      "destination": "/column/system-development-estimation-details",
+      "permanent": true
+    },
+    {
+      "source": "/column/015-smb-system-development-cost-standard",
+      "destination": "/column/system-development-estimation-details",
+      "permanent": true
+    },
+    {
+      "source": "/column/015-smb-system-development-cost-standard.html",
+      "destination": "/column/system-development-estimation-details",
+      "permanent": true
+    },
+    {
+      "source": "/column/how-to-choose-system-development-vendor",
+      "destination": "/column/084-system-development-company-selection-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/column/how-to-choose-system-development-vendor.html",
+      "destination": "/column/084-system-development-company-selection-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/column/new-service-development",
+      "destination": "/column/084-system-development-company-selection-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/column/new-service-development.html",
+      "destination": "/column/084-system-development-company-selection-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/column/contract-types-comparison",
+      "destination": "/column/017-non-it-contract-types-risk-management",
+      "permanent": true
+    },
+    {
+      "source": "/column/contract-types-comparison.html",
+      "destination": "/column/017-non-it-contract-types-risk-management",
+      "permanent": true
+    },
+    {
+      "source": "/column/rfp-development-request",
+      "destination": "/column/018-simple-rfp-writing-for-non-it-buyers",
+      "permanent": true
+    },
+    {
+      "source": "/column/rfp-development-request.html",
+      "destination": "/column/018-simple-rfp-writing-for-non-it-buyers",
+      "permanent": true
+    },
+    {
+      "source": "/column/016-nocode-limitations-real-development-cost",
+      "destination": "/column/nocode-vs-scratch",
+      "permanent": true
+    },
+    {
+      "source": "/column/016-nocode-limitations-real-development-cost.html",
+      "destination": "/column/nocode-vs-scratch",
+      "permanent": true
+    },
+    {
+      "source": "/column/system-development-requirements-definition-support",
+      "destination": "/column/requirements-definition-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/system-development-requirements-definition-support.html",
+      "destination": "/column/requirements-definition-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/rag-enterprise-search-development",
+      "destination": "/column/rag-chatbot-internal-document-cost",
+      "permanent": true
+    },
+    {
+      "source": "/column/rag-enterprise-search-development.html",
+      "destination": "/column/rag-chatbot-internal-document-cost",
       "permanent": true
     },
     {
