@@ -653,6 +653,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (categoryTabs.length > 0 && columnCards.length > 0) {
     const ITEMS_PER_PAGE = 12;
+    // A grid may set data-page-rows (e.g. the cases list: 6 rows of 3). Then a page holds that many rows,
+    // and a featured card (.is-featured, full width) fills a whole row.
+    const PAGE_ROWS = parseInt(columnGrid && columnGrid.dataset.pageRows, 10) || 0;
+    const PAGE_COLS = parseInt(columnGrid && columnGrid.dataset.pageCols, 10) || 3;
     let currentFilter = 'all';
     let currentPage = 1;
 
@@ -678,16 +682,46 @@ document.addEventListener('DOMContentLoaded', () => {
       return columnCards.filter(card => card.getAttribute('data-category') === currentFilter);
     }
 
+    // Start index of each page in the filtered list.
+    function getPageStarts(cards) {
+      if (!PAGE_ROWS) {
+        const starts = [];
+        for (let i = 0; i < Math.max(1, cards.length); i += ITEMS_PER_PAGE) starts.push(i);
+        return starts;
+      }
+      const starts = [0];
+      let rows = 0;
+      let col = 0;
+      cards.forEach((card, i) => {
+        const featured = card.classList.contains('is-featured');
+        const need = featured || col === 0 ? 1 : 0;
+        if (i > 0 && rows + need > PAGE_ROWS) {
+          starts.push(i);
+          rows = 0;
+          col = 0;
+        }
+        if (featured) {
+          rows += 1;
+          col = 0;
+        } else {
+          if (col === 0) rows += 1;
+          col = (col + 1) % PAGE_COLS;
+        }
+      });
+      return starts;
+    }
+
     function renderPage(scrollOnPageChange) {
       const filteredCards = getFilteredCards();
       const totalItems = filteredCards.length;
-      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      const pageStarts = getPageStarts(filteredCards);
+      const totalPages = pageStarts.length;
 
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
 
-      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-      const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalItems);
+      const startIndex = pageStarts[currentPage - 1];
+      const endIndex = currentPage < totalPages ? pageStarts[currentPage] : totalItems;
 
       // Hide all cards first
       columnCards.forEach(card => {
