@@ -121,6 +121,9 @@ HTML_CONTENT = """<!DOCTYPE html>
     ]
   }
   </script>
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="theme-light">
 
