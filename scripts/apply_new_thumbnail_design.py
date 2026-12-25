@@ -863,6 +863,11 @@ BANNER_DATA = {
         "lines": ("料金シミュレーションを", "ホームページに作る費用"),
         "theme": "default",
         "takeaways": ("料金が見えると相談が来る", "計算の決まりを先に表にする", "結果から問い合わせへつなぐ")
+    },
+    "215-ai-requirements-design-docs-to-implementation.html": {
+        "lines": ("要件定義と設計書をAIで速く作る", "設計書からAIが実装するまでの流れ"),
+        "theme": "ai",
+        "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す")
     }
 }
 
