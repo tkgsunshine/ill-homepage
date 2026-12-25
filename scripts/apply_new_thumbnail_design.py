@@ -876,6 +876,125 @@ BANNER_DATA = {
     }
 }
 
+# Claude Code（AI駆動開発・自動化）シリーズ専用のサムネ。
+# 他のコラムとは別デザイン（明るい紙色の背景＋作業画面の図）。ここにある記事は BANNER_DATA より優先される。
+# lines: 見出し2行（各12文字程度まで） / takeaways: 要点3つ（各13文字程度まで）
+# terminal: 右の作業画面に出す4行。("ask", 依頼) → ("done", AIがしたこと) ×2 → ("human"/"wait", 人の役割)
+CLAUDE_CODE_SERIES = {
+    "096-ai-driven-development-claude-code-explained.html": {
+        "lines": ("AI駆動開発で", "期間と費用を抑える"),
+        "takeaways": ("コードの下書きはAIが書く", "設計と品質の確認は人", "任せてよい範囲を分ける"),
+        "terminal": (("ask", "予約画面を作って"), ("done", "画面と処理の下書き"), ("done", "自動テストで動作確認"), ("human", "設計と品質は人が判断")),
+    },
+    "137-check-ai-driven-development-progress-as-client.html": {
+        "lines": ("AI駆動開発の進みを", "発注者が確かめる"),
+        "takeaways": ("報告より動く画面で見る", "短い間隔で見せてもらう", "速いときの落とし穴に注意"),
+        "terminal": (("ask", "今日の進み具合は？"), ("done", "ログイン画面 できた"), ("done", "予約の一覧 できた"), ("human", "動く画面で確かめる")),
+    },
+    "175-sample-data-speeds-up-ai-driven-development.html": {
+        "lines": ("見本のデータで", "AI開発を速く正確に"),
+        "takeaways": ("本物に近い見本を渡す", "珍しいケースも混ぜる", "個人情報は架空に置き換え"),
+        "terminal": (("ask", "この見本で作って"), ("done", "項目の意味を読み取り"), ("done", "珍しいケースも反映"), ("human", "個人情報は架空に置換")),
+    },
+    "185-client-quick-decisions-shorten-ai-development.html": {
+        "lines": ("確認と判断を速めて", "AI開発の納期を縮める"),
+        "takeaways": ("待ち時間が納期を左右する", "最後に決める人を1人に", "返事の目安を先に決める"),
+        "terminal": (("ask", "一覧の画面を直して"), ("done", "修正 完了"), ("wait", "発注者の返事待ち…"), ("human", "決める人は1人に")),
+    },
+    "215-ai-vulnerability-check-auto-fix.html": {
+        "lines": ("脆弱性対策を", "AIで自動化する"),
+        "takeaways": ("弱点の発見と修正案は自動", "試しの画面で確かめる", "本番に出す判断は人が持つ"),
+        "terminal": (("ask", "弱点がないか点検して"), ("done", "弱点を見つけた"), ("done", "修正案と動作確認"), ("human", "反映するかは人が決める")),
+    },
+    "216-ai-requirements-design-docs-to-implementation.html": {
+        "lines": ("設計書をAIで作り", "そのまま実装へつなぐ"),
+        "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す"),
+        "terminal": (("ask", "設計書どおりに作って"), ("done", "要件と設計書を読む"), ("done", "画面と処理を実装"), ("human", "変更は設計書から直す")),
+    },
+}
+
+CC_INK = "#1A1C22"
+CC_PAPER = "#F4F0E8"
+CC_ACCENT = "#C8553D"
+CC_FONT = "'Noto Sans JP', sans-serif"
+CC_MONO = "'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace"
+CC_ROW_Y = (104, 154, 204, 254)
+
+
+def generate_claude_code_svg(clean_id, title, data):
+    """Claude Code シリーズ用: 左に見出しと要点、右にAIと人の分担が見える作業画面。"""
+    l1, l2 = data["lines"]
+    fs = 40 if max(len(l1), len(l2)) <= 10 else 36
+    l1_y = 172
+    l2_y = l1_y + fs + 16
+    rule_y = l2_y + 26
+    list_y = rule_y + 46
+
+    takeaway_rows = []
+    for i, t in enumerate(data["takeaways"]):
+        takeaway_rows.append(
+            f'    <text x="0" y="{list_y + i * 34}" font-family="{CC_FONT}" font-size="19" font-weight="700" fill="{CC_INK}" fill-opacity="0.82">'
+            f'<tspan font-family="{CC_MONO}" font-size="15" fill="{CC_ACCENT}">0{i + 1}</tspan><tspan dx="12">{t}</tspan></text>'
+        )
+
+    term_rows = []
+    for (kind, text), y in zip(data["terminal"], CC_ROW_Y):
+        if kind == "human":
+            term_rows.append(
+                f'    <rect x="24" y="{y - 22}" width="26" height="26" rx="6" fill="#F2C27B"/>\n'
+                f'    <text x="37" y="{y - 3}" text-anchor="middle" font-family="{CC_FONT}" font-size="16" font-weight="900" fill="{CC_INK}">人</text>\n'
+                f'    <text x="64" y="{y - 2}" font-family="{CC_FONT}" font-size="19" font-weight="700" fill="#F2C27B">{text}</text>'
+            )
+            continue
+        mark, mark_color, text_color, weight = {
+            "ask": ("&gt;", CC_ACCENT, CC_PAPER, "700"),
+            "done": ("✓", "#7CC4A2", "#C9CDD6", "500"),
+            "wait": ("…", "#8A909C", "#8A909C", "500"),
+        }[kind]
+        term_rows.append(
+            f'    <text x="28" y="{y - 2}" font-family="{CC_MONO}" font-size="19" font-weight="700" fill="{mark_color}">{mark}</text>\n'
+            f'    <text x="64" y="{y - 2}" font-family="{CC_FONT}" font-size="19" font-weight="{weight}" fill="{text_color}">{text}</text>'
+        )
+
+    takeaway_svg = "\n".join(takeaway_rows)
+    term_svg = "\n".join(term_rows)
+    return f"""<svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「{title}」のビジュアルバナー">
+  <defs>
+    <pattern id="ccdots_{clean_id}" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="{CC_INK}" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="ccshadow_{clean_id}" x="-60" y="-40" width="494" height="420" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="{CC_INK}" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="428" fill="{CC_PAPER}"/>
+  <rect width="1000" height="428" fill="url(#ccdots_{clean_id})"/>
+  <rect width="1000" height="6" fill="{CC_ACCENT}"/>
+
+  <!-- 左: 見出し・要点（左上は一覧でカテゴリの札が重なるので空けておく） -->
+  <g transform="translate(64, 0)">
+    <text x="0" y="{l1_y}" font-family="{CC_FONT}" font-size="{fs}" font-weight="900" fill="{CC_INK}">{l1}</text>
+    <text x="0" y="{l2_y}" font-family="{CC_FONT}" font-size="{fs}" font-weight="900" fill="{CC_ACCENT}">{l2}</text>
+    <rect x="0" y="{rule_y}" width="56" height="3" fill="{CC_INK}"/>
+{takeaway_svg}
+  </g>
+
+  <!-- 右: AIと人の分担が見える作業画面 -->
+  <g transform="translate(566, 58)" filter="url(#ccshadow_{clean_id})">
+    <rect width="374" height="312" rx="16" fill="#1E2027"/>
+    <path d="M16 0H358A16 16 0 0 1 374 16V44H0V16A16 16 0 0 1 16 0Z" fill="#2A2D36"/>
+    <circle cx="24" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="42" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="60" cy="22" r="5.5" fill="#4A4F5B"/>
+    <text x="187" y="27" text-anchor="middle" font-family="{CC_MONO}" font-size="14" font-weight="700" fill="#8A909C" letter-spacing="0.02em">Claude Code<tspan font-family="{CC_FONT}" dx="6">で自動化</tspan></text>
+    <line x1="24" y1="{CC_ROW_Y[2] + 16}" x2="350" y2="{CC_ROW_Y[2] + 16}" stroke="#3A3E49" stroke-dasharray="4 6"/>
+{term_svg}
+    <rect x="28" y="{CC_ROW_Y[3] + 12}" width="11" height="20" fill="{CC_ACCENT}"/>
+  </g>
+</svg>"""
+
+
 def split_catchphrase_smart(text):
     clean = " ".join(re.sub(r"<[^>]+>", "", text).split())
     clean = re.sub(r"【.*?】", "", clean).split("|")[0].split("—")[0].strip()
@@ -924,7 +1043,10 @@ def tidy_banner_lines(lines):
 
 def generate_svg(filename, title, category):
     clean_id = re.sub(r"[^a-zA-Z0-9_]", "_", filename.replace(".html", ""))
-    
+
+    if filename in CLAUDE_CODE_SERIES:
+        return generate_claude_code_svg(clean_id, title, CLAUDE_CODE_SERIES[filename])
+
     if filename in BANNER_DATA:
         data = BANNER_DATA[filename]
         lines = data["lines"]
