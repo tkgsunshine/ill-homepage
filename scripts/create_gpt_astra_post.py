@@ -615,7 +615,7 @@ HTML_CONTENT = """<!DOCTYPE html>
   </button>
 
   <!-- Client JavaScript -->
-  <script defer src="../script.js?v=64"></script>
+  <script defer src="../script.js?v=65"></script>
 </body>
 </html>
 """
