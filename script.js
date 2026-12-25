@@ -433,41 +433,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isFormValid) {
         const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.textContent;
         submitBtn.disabled = true;
         submitBtn.textContent = '送信中...';
         
-        // Submit via Fetch to SSGform endpoint
-        const formData = new FormData(contactForm);
+        // SSGformへは、ブラウザの通常のフォーム送信（ページ遷移）で送る。
+        // fetch での送信は、SSGform が CORS（別サイトからの送信の許可）を返さないため失敗する（2026-12 に判明）。
+        // 送信後は SSGform の「送信後転送先URL」（https://www.ill-inc.net/?sent=1#contact）に戻り、下の ?sent=1 処理で完了表示を出す。
+        contactForm.querySelectorAll('input[data-ill-source]').forEach((el) => el.remove());
         try {
           const src = window.__illSource && window.__illSource.fields();
-          if (src) Object.keys(src).forEach((k) => formData.append(k, src[k]));
-        } catch (e) {}
-        fetch(contactForm.action || 'https://ssgform.com/s/HwQ7BIptSoo0', {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest'
+          if (src) {
+            Object.keys(src).forEach((k) => {
+              const input = document.createElement('input');
+              input.type = 'hidden';
+              input.name = k;
+              input.value = src[k];
+              input.setAttribute('data-ill-source', '');
+              contactForm.appendChild(input);
+            });
           }
-        })
-        .then(response => {
-          if (!response.ok) {
-            throw new Error('Server returned status ' + response.status);
-          }
-          // Hide form, show success container
-          contactForm.style.display = 'none';
-          formSuccess.style.display = 'block';
-          
-          // Scroll success into view smoothly
-          formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        })
-        .catch(error => {
-          console.error('Submission error:', error);
-          alert('送信中にエラーが発生しました。お手数ですが、時間をおいて再度お試しいただくか、別のアプローチでご連絡ください。');
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        });
+        } catch (err) {}
+        // form.submit() は submit イベントを発火しないので、この処理が二重に走ることはない
+        HTMLFormElement.prototype.submit.call(contactForm);
       } else {
         // Focus first invalid element
         const firstInvalid = contactForm.querySelector(':invalid');
@@ -476,6 +463,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
+
+    // 戻るボタンで戻ってきたとき、ボタンが「送信中...」のままにならないようにする
+    window.addEventListener('pageshow', () => {
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn && submitBtn.disabled) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送信する';
+      }
+    });
+
+    // SSGform から ?sent=1 で戻ってきたら、完了メッセージを表示する
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+      contactForm.style.display = 'none';
+      formSuccess.style.display = 'block';
+      setTimeout(() => formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    }
 
     // Reset validations on input change
     contactForm.querySelectorAll('.form-control').forEach(control => {
