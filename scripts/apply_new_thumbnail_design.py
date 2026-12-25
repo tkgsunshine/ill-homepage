@@ -868,6 +868,11 @@ BANNER_DATA = {
         "lines": ("脆弱性対策をAIで自動化する", "発見から修正案まで自動、反映は人が決める"),
         "theme": "ai",
         "takeaways": ("弱点の発見と修正案は自動", "試しの画面で確かめてから反映", "本番に出す判断は人が持つ")
+    },
+    "216-ai-requirements-design-docs-to-implementation.html": {
+        "lines": ("要件定義と設計書をAIで速く作る", "設計書からAIが実装するまでの流れ"),
+        "theme": "ai",
+        "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す")
     }
 }
 
