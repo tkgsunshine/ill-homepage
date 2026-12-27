@@ -401,6 +401,24 @@ def main():
     <priority>0.8</priority>
   </url>""")
 
+    # 3b. Tools / statistics / industry pages (built by scripts/build_resource_pages.py)
+    for res_dir in ("tools", "data", "industries"):
+        res_path = os.path.join(WORKSPACE_DIR, res_dir)
+        if not os.path.isdir(res_path):
+            continue
+        for res_fn in sorted(os.listdir(res_path)):
+            if not res_fn.endswith(".html"):
+                continue
+            loc = f"https://www.ill-inc.net/{res_dir}/" if res_fn == "index.html" else f"https://www.ill-inc.net/{res_dir}/{res_fn.removesuffix('.html')}"
+            with open(os.path.join(res_path, res_fn), "r", encoding="utf-8") as rf:
+                mod = re.search(r'"dateModified": "(\d{4}-\d{2}-\d{2})"', rf.read())
+            xml_lines.append(f"""  <url>
+    <loc>{loc}</loc>
+    <lastmod>{mod.group(1) if mod else today_iso}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>""")
+
     # 4. Column Hub
     xml_lines.append(f"""  <url>
     <loc>https://www.ill-inc.net/column/</loc>
