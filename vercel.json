@@ -485,6 +485,86 @@
       "source": "/author/:path*",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/column/generative-ai-security-risks",
+      "destination": "/column/enterprise-genai-security",
+      "permanent": true
+    },
+    {
+      "source": "/column/generative-ai-security-risks.html",
+      "destination": "/column/enterprise-genai-security",
+      "permanent": true
+    },
+    {
+      "source": "/column/development-schedule-shortening",
+      "destination": "/column/092-system-development-period-schedule-estimate",
+      "permanent": true
+    },
+    {
+      "source": "/column/development-schedule-shortening.html",
+      "destination": "/column/092-system-development-period-schedule-estimate",
+      "permanent": true
+    },
+    {
+      "source": "/column/how-to-ask-chatgpt-better-questions",
+      "destination": "/column/generative-ai-prompt-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/how-to-ask-chatgpt-better-questions.html",
+      "destination": "/column/generative-ai-prompt-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/genai-roi-cost-design",
+      "destination": "/column/generative-ai-roi-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/column/genai-roi-cost-design.html",
+      "destination": "/column/generative-ai-roi-assessment",
+      "permanent": true
+    },
+    {
+      "source": "/column/mvp-validation-strategy",
+      "destination": "/column/104-mvp-validation-metrics-what-to-measure",
+      "permanent": true
+    },
+    {
+      "source": "/column/mvp-validation-strategy.html",
+      "destination": "/column/104-mvp-validation-metrics-what-to-measure",
+      "permanent": true
+    },
+    {
+      "source": "/column/ai-agent-implementation",
+      "destination": "/column/ai-agent-business-automation",
+      "permanent": true
+    },
+    {
+      "source": "/column/ai-agent-implementation.html",
+      "destination": "/column/ai-agent-business-automation",
+      "permanent": true
+    },
+    {
+      "source": "/column/agile-requirements-definition",
+      "destination": "/column/requirements-definition-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/agile-requirements-definition.html",
+      "destination": "/column/requirements-definition-tips",
+      "permanent": true
+    },
+    {
+      "source": "/column/saas-product-launch",
+      "destination": "/column/075-micro-saas-mvp-launch-strategy-cost",
+      "permanent": true
+    },
+    {
+      "source": "/column/saas-product-launch.html",
+      "destination": "/column/075-micro-saas-mvp-launch-strategy-cost",
+      "permanent": true
     }
   ],
   "headers": [

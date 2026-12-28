@@ -480,6 +480,17 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
     }
 
+    // 開発費用シミュレーター（/tools/development-cost-simulator）の「この内容で相談する」から来たら、
+    // 選んだ内容を本文の下書きとして入れる（本文が空のときだけ。送信するかは本人が決める）。
+    try {
+      const simSummary = sessionStorage.getItem('ill_sim_summary');
+      const msg = document.getElementById('inquiry-message');
+      if (simSummary && msg && !msg.value) {
+        msg.value = simSummary;
+        sessionStorage.removeItem('ill_sim_summary');
+      }
+    } catch (err) {}
+
     // Reset validations on input change
     contactForm.querySelectorAll('.form-control').forEach(control => {
       control.addEventListener('input', () => {

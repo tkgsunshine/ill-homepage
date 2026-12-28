@@ -874,7 +874,7 @@ BANNER_DATA = {
         "theme": "ai",
         "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す")
     },
-    "217-freee-invoice-quote-claude-mcp.html": {
+    "219-freee-invoice-quote-claude-mcp.html": {
         "lines": ("freeeの請求書をAIで作る", "話しかけるだけで下書き、送る前は人が確認"),
         "theme": "ai",
         "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う")
@@ -916,7 +916,7 @@ CLAUDE_CODE_SERIES = {
         "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す"),
         "terminal": (("ask", "設計書どおりに作って"), ("done", "要件と設計書を読む"), ("done", "画面と処理を実装"), ("human", "変更は設計書から直す")),
     },
-    "217-freee-invoice-quote-claude-mcp.html": {
+    "219-freee-invoice-quote-claude-mcp.html": {
         "lines": ("freeeの請求書・見積書を", "AIに作らせる"),
         "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う"),
         "window_label": "Claude × freee",
