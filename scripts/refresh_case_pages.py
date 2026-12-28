@@ -20,7 +20,7 @@ CSS_TAG = '<link rel="stylesheet" href="cases.css?v=3">'
 # Images that are AI-made illustrations, not real screens of the delivered product.
 # They get a 「画像はイメージです」 note (user request 2026-11-24). Real screenshots are not listed.
 MOCK_IMAGES = {
-    "illust_case_security_recruitment_photo.webp", "illust_case_matching_photo.webp", "illust_case_business_photo.webp",
+    "illust_case_security_recruitment_photo2.webp", "illust_case_matching_photo.webp", "illust_case_business_photo.webp",
     "illust_case_recruitment_photo.webp", "illust_case_video_feedback_photo.webp", "illust_case_staffing_crm_photo.webp",
     "illust_case_ma_contracts_photo.webp", "illust_case_filemaker_photo.webp", "illust_case_gcp_migration_photo.webp",
     "illust_case_cloud_security_photo.webp", "illust_case_food_recruitment_photo.webp", "illust_case_expat_matching_photo.webp",
