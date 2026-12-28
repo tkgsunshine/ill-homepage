@@ -873,6 +873,11 @@ BANNER_DATA = {
         "lines": ("要件定義と設計書をAIで速く作る", "設計書からAIが実装するまでの流れ"),
         "theme": "ai",
         "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す")
+    },
+    "219-freee-invoice-quote-claude-mcp.html": {
+        "lines": ("freeeの請求書をAIで作る", "話しかけるだけで下書き、送る前は人が確認"),
+        "theme": "ai",
+        "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う")
     }
 }
 
@@ -911,6 +916,12 @@ CLAUDE_CODE_SERIES = {
         "takeaways": ("資料はAIが下書き、人が決める", "設計書がAIへの指示書になる", "変更は設計書から直す"),
         "terminal": (("ask", "設計書どおりに作って"), ("done", "要件と設計書を読む"), ("done", "画面と処理を実装"), ("human", "変更は設計書から直す")),
     },
+    "219-freee-invoice-quote-claude-mcp.html": {
+        "lines": ("freeeの請求書・見積書を", "AIに作らせる"),
+        "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う"),
+        "window_label": "Claude × freee",
+        "terminal": (("ask", "先月と同じ内容で請求書を"), ("done", "先月の請求書を読む"), ("done", "今月分の下書きを作成"), ("human", "送る前に人が確認")),
+    },
 }
 
 CC_INK = "#1A1C22"
@@ -924,6 +935,7 @@ CC_ROW_Y = (104, 154, 204, 254)
 def generate_claude_code_svg(clean_id, title, data):
     """Claude Code シリーズ用: 左に見出しと要点、右にAIと人の分担が見える作業画面。"""
     l1, l2 = data["lines"]
+    window_label = data.get("window_label") or f'Claude Code<tspan font-family="{CC_FONT}" dx="6">で自動化</tspan>'
     fs = 40 if max(len(l1), len(l2)) <= 10 else 36
     l1_y = 172
     l2_y = l1_y + fs + 16
@@ -987,7 +999,7 @@ def generate_claude_code_svg(clean_id, title, data):
     <circle cx="24" cy="22" r="5.5" fill="#4A4F5B"/>
     <circle cx="42" cy="22" r="5.5" fill="#4A4F5B"/>
     <circle cx="60" cy="22" r="5.5" fill="#4A4F5B"/>
-    <text x="187" y="27" text-anchor="middle" font-family="{CC_MONO}" font-size="14" font-weight="700" fill="#8A909C" letter-spacing="0.02em">Claude Code<tspan font-family="{CC_FONT}" dx="6">で自動化</tspan></text>
+    <text x="187" y="27" text-anchor="middle" font-family="{CC_MONO}" font-size="14" font-weight="700" fill="#8A909C" letter-spacing="0.02em">{window_label}</text>
     <line x1="24" y1="{CC_ROW_Y[2] + 16}" x2="350" y2="{CC_ROW_Y[2] + 16}" stroke="#3A3E49" stroke-dasharray="4 6"/>
 {term_svg}
     <rect x="28" y="{CC_ROW_Y[3] + 12}" width="11" height="20" fill="{CC_ACCENT}"/>
