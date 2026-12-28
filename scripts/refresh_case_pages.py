@@ -20,12 +20,12 @@ CSS_TAG = '<link rel="stylesheet" href="cases.css?v=3">'
 # Images that are AI-made illustrations, not real screens of the delivered product.
 # They get a 「画像はイメージです」 note (user request 2026-11-24). Real screenshots are not listed.
 MOCK_IMAGES = {
-    "illust_case_security_recruitment_v3.webp", "illust_case_matching_photo.webp", "illust_case_business_photo.webp",
-    "illust_case_recruitment_photo.webp", "illust_case_video_feedback_photo.webp", "illust_case_staffing_crm_photo.webp",
-    "illust_case_ma_contracts_photo.webp", "illust_case_filemaker_photo.webp", "illust_case_gcp_migration_photo.webp",
-    "illust_case_cloud_security_photo.webp", "illust_case_food_recruitment_photo.webp", "illust_case_expat_matching_photo.webp",
-    "illust_case_rental_car_v3.webp", "illust_case_sns_app_photo.webp", "illust_case_real_estate_elearning_photo.webp",
-    "illust_case_telemedicine_photo.webp", "illust_case_pharmacy_inventory_photo.webp",
+    "illust_case_security_recruitment_v4.webp", "illust_case_rental_car_v4.webp", "illust_case_matching_logo.webp",
+    "illust_case_business_logo.webp", "illust_case_recruitment_logo.webp", "illust_case_video_feedback_logo.webp",
+    "illust_case_staffing_crm_logo.webp", "illust_case_ma_contracts_logo.webp", "illust_case_filemaker_logo.webp",
+    "illust_case_gcp_migration_logo.webp", "illust_case_cloud_security_logo.webp", "illust_case_food_recruitment_logo.webp",
+    "illust_case_expat_matching_logo.webp", "illust_case_sns_app_logo.webp", "illust_case_real_estate_elearning_logo.webp",
+    "illust_case_telemedicine_logo.webp", "illust_case_pharmacy_inventory_logo.webp",
 }
 IMG_NOTE = '<span class="img-note">画像はイメージです</span>'
 
@@ -37,7 +37,8 @@ def with_note(html_img, img):
 
 # Card text for the list page: (困りごと, やったこと). Plain language, no numbers (numbers go in CARD_RESULT).
 CARD_TEXT = {
-    "clarity-session-replay-matching-app": ("利用者がどの画面で迷い、なぜ離脱したのかが、数字だけではわからない。", "月額0円の録画ツール（Microsoft Clarity）をアプリに入れ、録画の見直しをAIに手伝わせて、会員登録のエラーや押せない場所を見つけて改善。"),
+    "ai-vulnerability-ops-own-service": ("サービスの部品に弱点が見つかっても、小さなチームでは調べて直す時間がとれない。", "弱点の発見と更新の案はGitHubが自動で出し、毎週の点検の報告と修正案づくりはAI（Claude Code）が担当。人間は確認して反映を決めるだけに。"),
+    "clarity-session-replay-matching-app": ("利用者がどの画面で迷い、なぜ離脱したのかが、数字だけではわからない。", "月額0円の録画ツール（Microsoft Clarity）をアプリに入れ、利用者の操作の録画1,000件をAI（Claude Code）が自動で分析。優先度順の修正リストから、会員登録のエラーや押せない場所を見つけて改善。"),
     "claude-code-x-auto-posting": ("SNSの毎日の発信が、手作業では続かない。", "AIが翌日分の投稿案を作り、人が承認したものだけを自動で投稿する仕組み。"),
     "ai-employee-development": ("ホームページの細かな修正や更新に、人の手が足りない。", "ルールを渡したAIが修正案を作り、人が確認して反映する進め方。"),
     "ai-employee-marketing": ("コラムの企画・公開・見直しを続ける人手がない。", "AIが記事の公開と検索データの分析を回し、人は判断だけをする分担。"),
