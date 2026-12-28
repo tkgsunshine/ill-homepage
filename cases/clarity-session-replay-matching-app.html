@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome | 開発実績 | Ill inc.</title>
+  <meta name="description" content="障がいのある方向けのマッチングアプリに、操作を録画するツール「Microsoft Clarity」（ツールの月額は0円）を入れ、録画の見直しをAI（Claude in Chrome）に手伝わせた事例。ふだん触らない会員登録の流れのエラーや、押せない場所を押している様子を録画から見つけ、画面を改善しました。">
+  <meta name="keywords" content="Microsoft Clarity 事例,マッチングアプリ 離脱 改善,セッション録画 分析,Claude in Chrome,UI改善">
+  <meta name="author" content="Ill inc.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ill-inc.net/cases/clarity-session-replay-matching-app">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome | 開発実績 | Ill inc.">
+  <meta property="og:description" content="障がいのある方向けのマッチングアプリに、操作を録画するツール「Microsoft Clarity」（ツールの月額は0円）を入れ、録画の見直しをAI（Claude in Chrome）に手伝わせた事例。ふだん触らない会員登録の流れのエラーや、押せない場所を押している様子を録画から見つけ、画面を改善しました。">
+  <meta property="og:url" content="https://www.ill-inc.net/cases/clarity-session-replay-matching-app">
+  <meta property="og:site_name" content="Ill inc.">
+  <meta property="og:image" content="https://www.ill-inc.net/illust_case_clarity_replay.webp?v=1">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome | 開発実績 | Ill inc.">
+  <meta name="twitter:description" content="障がいのある方向けのマッチングアプリに、操作を録画するツール「Microsoft Clarity」（ツールの月額は0円）を入れ、録画の見直しをAI（Claude in Chrome）に手伝わせた事例。ふだん触らない会員登録の流れのエラーや、押せない場所を押している様子を録画から見つけ、画面を改善しました。">
+  <meta name="twitter:image" content="https://www.ill-inc.net/illust_case_clarity_replay.webp?v=1">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  
+  <!-- CSS Stylesheet -->
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../style.css?v=66">
+  <link rel="stylesheet" href="cases.css?v=3">
+
+  <!-- JSON-LD Structured Data (BlogPosting, BreadcrumbList, FAQPage) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome",
+      "description": "障がいのある方向けのマッチングアプリに、操作を録画するツール「Microsoft Clarity」（ツールの月額は0円）を入れ、録画の見直しをAI（Claude in Chrome）に手伝わせた事例。ふだん触らない会員登録の流れのエラーや、押せない場所を押している様子を録画から見つけ、画面を改善しました。",
+      "image": "https://www.ill-inc.net/illust_case_clarity_replay.webp",
+      "author": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.ill-inc.net/logo-icon.png"
+        }
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.ill-inc.net/cases/clarity-session-replay-matching-app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ill-inc.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "開発実績・導入事例",
+          "item": "https://www.ill-inc.net/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome",
+          "item": "https://www.ill-inc.net/cases/clarity-session-replay-matching-app"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Microsoft Clarityは、本当に月額0円で使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。Microsoftの公式の案内では、Clarityはずっと無料で、有料のプランはありません。ただし、アプリやサイトに組み込む作業や、録画を見て直す作業には人の手がかかります。Ill（イル）株式会社に頼む場合、その作業は内容に応じてお見積もりします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "録画は、どれくらいの期間残りますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "無制限ではありません。公式の案内（2026年12月時点）では、録画は1日10万件まで記録され、30日間は全部見られます。その後は一部だけが最大9か月残ります。残したい録画は「お気に入り」にすると9か月残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "録画で、チャットの中身や個人情報まで見えてしまいませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入力欄に打った文字は、Clarityの仕組みで常に隠されます。初期の設定では、メールアドレスや数字なども隠されます。チャットやプロフィールのように個人の情報が出る画面は、画面ごと隠す設定にすることをおすすめします。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- Speculation Rules for Instant Navigation -->
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/*#*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="theme-light cases-page">
+
+  <!-- Background Orbs Container -->
+  <div class="secondary-orbs"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="../" class="logo" id="logo">
+        <div class="logo-icon">
+          <!-- Stylized III / Ill Logo with Gradients -->
+          <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--color-pink)" />
+                <stop offset="0.5" stop-color="var(--color-purple)" />
+                <stop offset="1" stop-color="var(--color-cyan)" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          ILL<span>INC.</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="nav" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../#hero" class="nav-link">ホーム</a></li>
+          <li><a href="../#concept" class="nav-link">理念</a></li>
+          <li><a href="../#services" class="nav-link">事業紹介</a></li>
+          <li><a href="./" class="nav-link active">事例</a></li>
+          <li><a href="../#offshore" class="nav-link">グローバル開発</a></li>
+          <li><a href="../column/" class="nav-link">コラム</a></li>
+          <li><a href="../#profile" class="nav-link">会社概要</a></li>
+        </ul>
+        <a href="../#contact" class="btn btn-secondary">お問い合わせ</a>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+        <span class="menu-toggle-lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS & ARTICLE SECTION -->
+  <section class="section" style="padding-top: 12rem;">
+    <div class="container">
+      <div class="breadcrumbs" style="margin-bottom: 4rem;">
+        <span class="breadcrumb-item"><a href="../">Home</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item"><a href="./">開発実績・導入事例</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item">お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例</span>
+      </div>
+
+      <article class="glass-card case-detail-card">
+        <div class="case-detail-banner">
+          <img src="../illust_case_clarity_replay.webp" alt="お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0;" loading="lazy" decoding="async" width="800" height="450">
+          <span class="column-card-badge" style="position: absolute; top: 20px; left: 20px; z-index: 10;">改善支援 / マッチングアプリ</span>
+        </div>
+
+        <div class="case-detail-content">
+          <h1 class="case-detail-title">
+            お客様がどこで迷って離脱したかを、操作の録画とAIで見つける事例｜月額0円のMicrosoft Clarity × Claude in Chrome
+          </h1>
+
+          <div class="case-detail-tags">
+            <span class="tech-badge">Microsoft Clarity</span><span class="tech-badge">Claude in Chrome</span><span class="tech-badge">Flutter</span><span class="tech-badge">録画の分析</span><span class="tech-badge">UI/UX改善</span>
+          </div>
+
+          <div class="case-facts">
+            <div class="case-facts-grid">
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">クライアント業種</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">障がいのある方向けのマッチング・交流アプリ（スマホアプリ）</span></div><div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">費用</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">録画ツール（Clarity）の月額は0円。組み込みと分析・改善の作業は内容に応じてお見積もり</span></div><div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">提供スコープ</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">録画ツールの組み込み、AIを使った録画の見直し、見つかった問題の修正と画面の改善</span></div>
+            </div>
+          </div>
+
+          <div class="case-detail-grid">
+            <div style="padding: 2rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.3); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: #10B981; display: block; margin-bottom: 0.5rem;">結論・要点</span>
+              <p style="font-size: 1.5rem; line-height: 1.8; margin: 0; color: var(--color-text-primary);">障がいのある方向けのマッチングアプリに、操作を録画するツール「Microsoft Clarity」を入れました。ツールの月額利用料は0円です。録画の見直しはAI（Claude in Chrome）に手伝わせ、止まった場所や押した場所を書き出させました。その結果、ふだん開発チームが触らない会員登録の流れのエラーや、押せない場所を何度も押している様子が見つかり、画面を改善しました。直すかどうかは、人が録画を確かめて決めています。</p>
+            </div>
+            <div style="margin-top:3rem;padding:2rem;background:rgba(148,163,184,0.1);border-radius:1.2rem;"><span style="font-size:1.5rem;font-weight:700;display:block;margin-bottom:1rem;">図：録画から改善までの流れ</span><div style="margin-bottom:1.4rem;"><span style="display:inline-flex;align-items:center;gap:.6rem;margin-right:1.6rem;font-size:1.3rem;"><i style="width:1.4rem;height:1.4rem;border-radius:.4rem;background:#0EA5E9;display:inline-block;"></i>自動で動く</span><span style="display:inline-flex;align-items:center;gap:.6rem;margin-right:1.6rem;font-size:1.3rem;"><i style="width:1.4rem;height:1.4rem;border-radius:.4rem;background:#8B5CF6;display:inline-block;"></i>AIが担当</span><span style="display:inline-flex;align-items:center;gap:.6rem;margin-right:1.6rem;font-size:1.3rem;"><i style="width:1.4rem;height:1.4rem;border-radius:.4rem;background:#F59E0B;display:inline-block;"></i>人が担当</span></div><div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:stretch;"><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #0EA5E9;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#0EA5E9;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">1. 自動で動く</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">アプリが操作を記録</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">入力した文字は隠す</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">2. 人が担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">見る録画を絞り込む</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">登録画面・何度も押した録画</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #8B5CF6;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#8B5CF6;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">3. AIが担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">録画を再生して書き出す</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">止まった場所・押した場所</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">4. 人が担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">録画を確かめて決める</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">直す順番を決める</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #0EA5E9;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#0EA5E9;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">5. 自動で動く</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">直したあとも記録</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">良くなったかを見る</div></div></div></div>
+            <div id="sec-1">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">1. なぜ必要か：数字だけでは、離脱の理由がわからない</h2>
+              <div class="case-detail-text"><p>障がいのある方どうしがつながる交流アプリでは、登録者が増える一方で、こんな悩みがありました。</p><ul class="case-detail-list" style="padding-left:2rem;"><li><strong>途中でやめた理由がわからない</strong>: 「会員登録を始めた人のうち、何人が最後まで進んだか」は数字でわかります。でも、<strong>どの画面で、なぜ止まったのか</strong>は数字だけではわかりません。</li><li><strong>作った側は、ふだん同じ画面を触らない</strong>: 会員登録の流れは、開発チームが毎日使う画面ではありません。そのため、特定の条件でだけ起きるエラーに気づきにくいのです。</li><li><strong>使いにくさの声は届きにくい</strong>: 使いにくいと感じた人の多くは、問い合わせをせずに、そのままアプリを閉じてしまいます。</li></ul><p>そこで、<strong>使う人がどこで迷い、どこで離脱したかを、実際の操作の録画で確かめる</strong>ことにしました。</p></div>
+            </div><div id="sec-2">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">2. 使ったもの：月額0円の録画ツールと、録画を見るAI</h2>
+              <div class="case-detail-text"><p>使ったのは、次の2つです。</p><ul class="case-detail-list" style="padding-left:2rem;"><li><strong>Microsoft Clarity（マイクロソフト クラリティ）</strong>: Microsoftが提供している、サイトやアプリの操作を記録するツールです。<strong>ツールの月額利用料は0円</strong>で、有料のプランもありません。使う人の画面の動き、タップ（指で押すこと）、画面の移り変わりを、録画のように再生できます。iPhoneとAndroidのアプリにも対応していて、このアプリの作り方（Flutter）にも対応しています。</li><li><strong>Claude in Chrome（クロード イン クローム）</strong>: Anthropic社のAI「Claude」を、ブラウザのChromeの中で動かす機能です。開いている画面を見て、クリックやページの移動を代わりに行えます。Clarityの録画はブラウザで再生できるので、<strong>録画を順に開いて見ていく作業をAIに手伝わせました</strong>。</li></ul><p>なお、「0円」はツールの利用料の話です。アプリに組み込む作業や、録画を見て直す作業には、人の手がかかります。この事例では、組み込みから改善までをIll（イル）株式会社が担当しました。</p></div>
+            </div><div id="sec-3">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">3. 進め方：録画を絞り込み、AIに見せ、人が決める</h2>
+              <div class="case-detail-text"><p>流れは、次の5ステップです。</p><ol class="case-detail-list" style="padding-left:2rem;"><li><strong>アプリに録画の仕組みを入れる</strong>: Clarityの部品をアプリに組み込みます。入力欄に打った文字は、Clarityの仕組みで録画に残りません。</li><li><strong>見る録画を人が絞り込む</strong>: 全部の録画は見きれません。「会員登録の画面を通った録画」「同じ場所を何度も押した録画」のように、Clarityの絞り込み機能で、見る録画を選びます。</li><li><strong>AIが録画を再生して書き出す</strong>: Claude in Chromeに「この一覧の録画を順に再生して、どこで止まったか、どこを押したかを書き出して」と頼みます。AIが録画を開いて画面を見て、気になった場面を一覧にします。</li><li><strong>人が元の録画を確かめて、直す順番を決める</strong>: AIが挙げた場面の録画を、人も実際に見ます。そのうえで、どこから直すかを決めます。</li><li><strong>直したあとも記録を続ける</strong>: 直したあとの録画を見て、同じところで止まる人が減ったかを確かめます。</li></ol><p>ポイントは、<strong>AIに頼むのは「見て、書き出す」まで</strong>にしたことです。録画の削除や設定の変更は、AIには頼みません。直すかどうかも、人が録画を見て決めます。</p></div>
+            </div><div id="sec-4">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">4. 録画からわかったこと</h2>
+              <div class="case-detail-text"><p>録画を見ていくと、数字だけでは気づけなかったことが見えてきました。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:620px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">見つかったこと</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">録画で見えた様子</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">行った改善</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>会員登録の流れの中のエラー</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">ふだん開発チームが通らない、会員登録の途中の画面で、エラーが出て先に進めなくなっている場面があった</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">エラーの原因を直し、同じ場面で先に進めるようにした</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>押せない場所を押している</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">リンクやボタンではない文字や画像を、何度も押している人がいた（押しても何も起きない）</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">押したくなる場所を、実際に押せるようにしたり、見た目を変えたりして、画面の使い勝手を改善した</td></tr></tbody></table></div><p>どちらも、<strong>開発チームが自分で画面を触っているだけでは気づきにくい問題</strong>です。特に、会員登録の流れは、一度登録してしまえば作った側が通ることはほとんどありません。実際の利用者の録画があったからこそ、見つけられました。</p></div>
+            </div><div id="sec-5">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">5. マッチングアプリで、録画から見つけやすいこと</h2>
+              <div class="case-detail-text"><p>マッチングアプリや交流アプリでは、ほかにも次のような点を、録画から確かめられます。新しくアプリを作る方や、すでに運営している方の参考として、使い方の例をまとめました。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:620px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">確かめたいこと</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">録画で見るところ</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">考えられる改善</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>プロフィールづくりで止まる</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">写真の登録や自己紹介の入力で、手が止まって閉じていないか</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">入力を後回しにできるようにする、書き方の例を出す</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>本人確認で離脱する</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">書類の撮影の画面で、何度も撮り直していないか</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">撮り方の説明を、撮影の画面の中に出す</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>相手さがしの絞り込みが使われない</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">絞り込みの画面を開いても、何も選ばずに戻っていないか</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">よく使われる条件を最初から出しておく</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>最初のメッセージが送れない</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">メッセージの画面を開いて、何も書かずに閉じていないか</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">話しかけのきっかけになる例文を出す</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>スマホの読み上げ機能での使いにくさ</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">同じ画面を行ったり来たりしていないか</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">ボタンの名前や、読み上げの順番を見直す</td></tr></tbody></table></div><p>録画は、<strong>直す前に「どこが本当の原因か」を確かめるための材料</strong>です。原因がわかれば、直す範囲を小さくでき、改善の費用も抑えられます。</p></div>
+            </div><div id="sec-6">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">6. 気をつけたいこと</h2>
+              <div class="case-detail-text"><p>録画は、使う人の行動を記録するものです。次の点に気をつけて使います。</p><ul class="case-detail-list" style="padding-left:2rem;"><li><strong>個人の情報が出る画面は隠す</strong>: 入力欄の文字は自動で隠れますが、チャットやプロフィールのように個人の情報が出る画面は、画面ごと隠す設定にします。</li><li><strong>プライバシーポリシーに書く</strong>: 操作を記録していることを、アプリのプライバシーポリシーで知らせます。</li><li><strong>録画は無制限には残らない</strong>: 公式の案内（2026年12月時点）では、録画は1日10万件まで記録され、30日間は全部見られます。その後は一部だけが最大9か月残ります。大事な録画は「お気に入り」にして残します。</li><li><strong>AIのまとめをうのみにしない</strong>: AIは、画面の様子を読み違えることがあります。直す前に、必ず人が元の録画を見ます。</li></ul><p>なお、Clarityは、公式の案内で18歳未満を主な利用者とするサービスは対象外とされています。子ども向けのサービスでは使いません。</p></div>
+            </div><div id="sec-7">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">7. 新しいサービスづくり（MVP）への活かし方</h2>
+              <div class="case-detail-text"><p>録画で確かめるやり方は、<strong>公開したばかりの小さなサービス</strong>ほど役に立ちます。利用者がまだ少なくても、一人の録画から、つまずいた場面が見えるからです。</p><p>中小企業で新しい事業を担当している方も、新しいサービスを始める個人の方も、「まず小さく作って出し、録画で確かめて直す」という順番で進めると、作り直しのむだを減らせます。Ill（イル）株式会社は、AIを使った開発（Claude Code）とベトナムの開発チームを組み合わせ、試作品（MVP）を10万〜100万円・数日〜数週間から作っています。Clarityの組み込みや録画の分析、見つかった問題の改善も、内容に応じてお見積もりします。</p></div>
+            </div>
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(148,163,184,0.1); border-radius: 1rem;"><span style="font-size: 1.3rem; font-weight: 700; color: var(--color-cyan); display: block; margin-bottom: 1rem;">用語かんたん解説</span><dl style="margin:0;"><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">Microsoft Clarity（マイクロソフト クラリティ）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">Microsoftが提供している、サイトやアプリの操作を記録して分析するツールです。ツールの月額利用料は0円です。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">Claude in Chrome（クロード イン クローム）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AIのClaudeが、ブラウザのChromeの画面を見て、クリックやページの移動を手伝う機能です。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">離脱（りだつ）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">サイトやアプリを使っている途中で、目的を終える前にやめてしまうことです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">タップ</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">スマホの画面を指で軽く押すことです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">MVP（エムブイピー）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">まず最低限の機能だけで作る「試作品」のことです。小さく作って早く試すために使います。</dd></dl></div>
+            <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1);">
+              <h3 class="case-detail-section-title">よくある質問（FAQ）</h3>
+              <div class="faq-container">
+                <div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. Microsoft Clarityは、本当に月額0円で使えますか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. はい。Microsoftの公式の案内では、Clarityはずっと無料で、有料のプランはありません。ただし、アプリやサイトに組み込む作業や、録画を見て直す作業には人の手がかかります。Ill（イル）株式会社に頼む場合、その作業は内容に応じてお見積もりします。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. 録画は、どれくらいの期間残りますか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 無制限ではありません。公式の案内（2026年12月時点）では、録画は1日10万件まで記録され、30日間は全部見られます。その後は一部だけが最大9か月残ります。残したい録画は「お気に入り」にすると9か月残ります。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. 録画で、チャットの中身や個人情報まで見えてしまいませんか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 入力欄に打った文字は、Clarityの仕組みで常に隠されます。初期の設定では、メールアドレスや数字なども隠されます。チャットやプロフィールのように個人の情報が出る画面は、画面ごと隠す設定にすることをおすすめします。</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 3.5rem; padding: 2rem; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-cyan); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">RELATED COLUMN</span>
+              <p style="font-size: 1.4rem; color: var(--color-text-secondary); margin-bottom: 1rem;">本事例に関連する、新しいサービスを小さく出して確かめる進め方を解説しています。</p>
+              <a href="../column/102-mvp-beta-release-testflight-validation" style="font-size: 1.5rem; font-weight: 700; color: #38BDF8; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                👉 ストア公開前にMVPを確かめる方法を解説したコラム →
+              </a>
+            </div>
+          </div>
+
+          <div class="case-detail-back-container" style="margin-top: 4rem;">
+            <a href="./" class="btn btn-secondary">実績一覧に戻る</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- related-cases:start -->
+      <section class="case-related" aria-labelledby="case-related-title">
+        <div class="case-related-head">
+          <h2 class="case-related-title" id="case-related-title">ほかの事例</h2>
+          <a class="case-related-all" href="./">事例をすべて見る →</a>
+        </div>
+        <ul class="case-related-list">
+          <li><a href="/cases/matching-platform">
+            <img src="../illust_case_matching_logo.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">新規事業開発</span><span class="case-related-name">AIを活用した次世代マッチングプラットフォーム</span></span>
+          </a></li>
+          <li><a href="/cases/disabled-community">
+            <img src="../illust_case_disabled_community_v3.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">新規事業開発</span><span class="case-related-name">障がい者限定コミュニケーション・マッチングプラットフォーム</span></span>
+          </a></li>
+          <li><a href="/cases/foreign-matching">
+            <img src="../illust_case_expat_matching_logo.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">新規事業開発</span><span class="case-related-name">在日外国人限定マッチング＆コミュニティアプリ</span></span>
+          </a></li>
+        </ul>
+      </section>
+      <!-- related-cases:end -->
+
+      <div class="glass-panel cases-cta" style="margin-top: 6rem;">
+        <h3 class="cases-cta-title">
+          AI駆動開発・MVP開発のご相談・無料お見積もり
+        </h3>
+        <p class="cases-cta-desc">
+          新規Webアプリ・iOS/Androidアプリを、Claude Codeを活用したAI駆動開発とベトナムのオフショアチームで開発します。<br>
+          <span class="gradient-text" style="font-weight: 700;">MVPは10万〜100万円、数日〜数週間から。要件により個別にお見積もりします。</span>
+        </p>
+        <div class="cases-cta-buttons">
+          <a href="../#contact" class="btn btn-primary">無料で相談する</a>
+          <a href="../#services" class="btn btn-secondary">サービス内容を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../" class="logo footer-logo">
+            <div class="logo-icon">
+              <!-- SVG Logo -->
+              <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+              </svg>
+            </div>
+            <div class="logo-text">ILL<span>INC.</span></div>
+          </a>
+          <p class="footer-desc">
+            システム開発、インフラ構築、DX支援から生成AI戦略まで。本質価値にフォーカスし、スピーディーかつミニマルな設計でお客様の変革を実現します。
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="footer-list-title">Corporate</h4>
+            <ul class="footer-list">
+              <li><a href="../#hero" class="footer-link">ホーム</a></li>
+              <li><a href="../#concept" class="footer-link">理念</a></li>
+              <li><a href="../#services" class="footer-link">事業紹介</a></li>
+              <li><a href="./" class="footer-link">事例</a></li>
+              <li><a href="../#offshore" class="footer-link">グローバル開発</a></li>
+              <li><a href="../column/" class="footer-link">コラム</a></li>
+              <li><a href="../#profile" class="footer-link">会社概要</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-list-title">Services</h4>
+            <ul class="footer-list">
+              <li><a href="../#services" class="footer-link">システム・アプリ受託開発</a></li>
+              <li><a href="../#services" class="footer-link">生成AI導入・開発</a></li>
+              <li><a href="../#services" class="footer-link">DX / AIX支援</a></li>
+              <li><a href="../#services" class="footer-link">HP・LP制作</a></li>
+              <li><a href="../#services" class="footer-link">ITコンサルティング</a></li>
+              <li><a href="../#services" class="footer-link">インフラ構築・移行</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Ill inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client JavaScript -->
+  <script defer src="../script.js?v=65"></script>
+  <!-- Floating Theme Switcher -->
+  <button class="theme-switch-btn" id="theme-switch" aria-label="テーマ切り替え">
+    <!-- Moon Icon for switching to dark theme -->
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <!-- Sun Icon for switching to light theme -->
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+</body>
+</html>
