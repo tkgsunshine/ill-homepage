@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude） | 開発実績 | Ill inc.</title>
+  <meta name="description" content="Ill（イル）株式会社が自社で行っている、freeeの請求書・見積書・納品書をAI（Claude）に作らせる運用を、IT知識がなくても分かるように紹介。freee公式のMCPでのつなぎ方、AIが作って人が最終確認してから送るルール、マネーフォワード・弥生の対応状況も解説します。">
+  <meta name="keywords" content="freee MCP,freee 請求書 AI,見積書 AI 作成,Claude freee 連携,業務自動化 事例,Ill inc.">
+  <meta name="author" content="Ill inc.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ill-inc.net/cases/freee-invoice-ai-mcp">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude） | 開発実績 | Ill inc.">
+  <meta property="og:description" content="Ill（イル）株式会社が自社で行っている、freeeの請求書・見積書・納品書をAI（Claude）に作らせる運用を、IT知識がなくても分かるように紹介。freee公式のMCPでのつなぎ方、AIが作って人が最終確認してから送るルール、マネーフォワード・弥生の対応状況も解説します。">
+  <meta property="og:url" content="https://www.ill-inc.net/cases/freee-invoice-ai-mcp">
+  <meta property="og:site_name" content="Ill inc.">
+  <meta property="og:image" content="https://www.ill-inc.net/illust_case_freee_invoice_ai_v2.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude） | 開発実績 | Ill inc.">
+  <meta name="twitter:description" content="Ill（イル）株式会社が自社で行っている、freeeの請求書・見積書・納品書をAI（Claude）に作らせる運用を、IT知識がなくても分かるように紹介。freee公式のMCPでのつなぎ方、AIが作って人が最終確認してから送るルール、マネーフォワード・弥生の対応状況も解説します。">
+  <meta name="twitter:image" content="https://www.ill-inc.net/illust_case_freee_invoice_ai_v2.webp">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  
+  <!-- CSS Stylesheet -->
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../style.css?v=66">
+  <link rel="stylesheet" href="cases.css?v=3">
+
+  <!-- JSON-LD Structured Data (BlogPosting, BreadcrumbList, FAQPage) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）",
+      "description": "Ill（イル）株式会社が自社で行っている、freeeの請求書・見積書・納品書をAI（Claude）に作らせる運用を、IT知識がなくても分かるように紹介。freee公式のMCPでのつなぎ方、AIが作って人が最終確認してから送るルール、マネーフォワード・弥生の対応状況も解説します。",
+      "image": "https://www.ill-inc.net/illust_case_freee_invoice_ai_v2.webp",
+      "author": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.ill-inc.net/logo-icon.png"
+        }
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.ill-inc.net/cases/freee-invoice-ai-mcp"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ill-inc.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "開発実績・導入事例",
+          "item": "https://www.ill-inc.net/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）",
+          "item": "https://www.ill-inc.net/cases/freee-invoice-ai-mcp"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AIが作った書類を、そのままお客様に送っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。AIが作るのはfreeeの中の書類までで、送る前に必ず人が最終確認しています。金額・宛先・日付・税率の4点は毎回見ます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "freeeとAIをつなぐのに、プログラムの知識は必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必要ありません。Claudeの設定画面でfreeeの公式の入り口を追加し、freeeにログインして許可するだけでつながります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "freee以外のソフトでも、同じことはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ソフトによります。Misocaは請求書の作成に対応していますが、見積書・納品書は対象外です。MCPのない自社の仕組みは、つなぐ入り口を作ることで対応できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- Speculation Rules for Instant Navigation -->
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/*#*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="theme-light cases-page">
+
+  <!-- Background Orbs Container -->
+  <div class="secondary-orbs"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="../" class="logo" id="logo">
+        <div class="logo-icon">
+          <!-- Stylized III / Ill Logo with Gradients -->
+          <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--color-pink)" />
+                <stop offset="0.5" stop-color="var(--color-purple)" />
+                <stop offset="1" stop-color="var(--color-cyan)" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          ILL<span>INC.</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="nav" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../#hero" class="nav-link">ホーム</a></li>
+          <li><a href="../#concept" class="nav-link">理念</a></li>
+          <li><a href="../#services" class="nav-link">事業紹介</a></li>
+          <li><a href="./" class="nav-link active">事例</a></li>
+          <li><a href="../#offshore" class="nav-link">グローバル開発</a></li>
+          <li><a href="../column/" class="nav-link">コラム</a></li>
+          <li><a href="../#profile" class="nav-link">会社概要</a></li>
+        </ul>
+        <a href="../#contact" class="btn btn-secondary">お問い合わせ</a>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+        <span class="menu-toggle-lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS & ARTICLE SECTION -->
+  <section class="section" style="padding-top: 12rem;">
+    <div class="container">
+      <div class="breadcrumbs" style="margin-bottom: 4rem;">
+        <span class="breadcrumb-item"><a href="../">Home</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item"><a href="./">開発実績・導入事例</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item">請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）</span>
+      </div>
+
+      <article class="glass-card case-detail-card">
+        <div class="case-detail-banner">
+          <img src="../illust_case_freee_invoice_ai_v2.webp" alt="請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0;" loading="lazy" decoding="async" width="800" height="450">
+          <span class="column-card-badge" style="position: absolute; top: 20px; left: 20px; z-index: 10;">AI社内活用 / 経理・書類作成</span>
+        </div>
+
+        <div class="case-detail-content">
+          <h1 class="case-detail-title">
+            請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）
+          </h1>
+
+          <div class="case-detail-tags">
+            <span class="tech-badge">Claude</span><span class="tech-badge">freee</span><span class="tech-badge">MCP</span><span class="tech-badge">書類作成の自動化</span>
+          </div>
+
+          <div class="case-facts">
+            <div class="case-facts-grid">
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">クライアント業種</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">自社運用（Ill inc.）／ 社内の経理・書類作成</span></div>
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">制作期間</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">運用しながら改善を継続（自社で導入）</span></div>
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">提供スコープ</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">AIとfreeeの接続、請求書・見積書・納品書の作成ルール、送付前の確認の手順</span></div>
+            
+            </div>
+          </div>
+
+          <div class="case-detail-grid">
+            <div style="padding: 2rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.3); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: #10B981; display: block; margin-bottom: 0.5rem;">結論・要点</span>
+              <p style="font-size: 1.5rem; line-height: 1.8; margin: 0; color: var(--color-text-primary);">Ill（イル）株式会社では、自社の請求書・見積書・納品書を、AI（Claude）がfreeeの中に作っています。つなぎ方は、freeeが公式に出している「MCP」という仕組みです。AIが作った書類は、人が最終確認してから、お客様に送ります。</p>
+            </div>
+            <div style="margin-top:3rem;padding:2rem;background:rgba(148,163,184,0.1);border-radius:1.2rem;"><span style="font-size:1.5rem;font-weight:700;display:block;margin-bottom:1rem;">図：書類ができて、お客様に届くまでの流れ</span><div style="margin-bottom:1.4rem;"><span style="display:inline-flex;align-items:center;gap:.6rem;margin-right:1.6rem;font-size:1.3rem;"><i style="width:1.4rem;height:1.4rem;border-radius:.4rem;background:#8B5CF6;display:inline-block;"></i>AIが担当</span><span style="display:inline-flex;align-items:center;gap:.6rem;margin-right:1.6rem;font-size:1.3rem;"><i style="width:1.4rem;height:1.4rem;border-radius:.4rem;background:#F59E0B;display:inline-block;"></i>人が担当</span></div><div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:stretch;"><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">1. 人が担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">AIに頼む</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">「先月と同じ内容で今月分を」など</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #8B5CF6;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#8B5CF6;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">2. AIが担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">過去の書類を読む</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">取引先・品目・税率を確認</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #8B5CF6;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#8B5CF6;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">3. AIが担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">freeeに書類を作る</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">請求書・見積書・納品書</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 150px;min-width:140px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.2rem 1rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">4. 人が担当</span><div style="font-size:1.45rem;font-weight:700;color:#0f172a;">最終確認して送る</div><div style="font-size:1.2rem;color:#475569;margin-top:.4rem;line-height:1.5;">金額・宛先・日付・税率を見る</div></div></div></div>
+            <div id="sec-1">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">1. なぜ必要か：毎回ほぼ同じ書類づくりに、時間と注意を取られる</h2>
+              <div class="case-detail-text"><p>請求書・見積書・納品書は、中身が先月とほとんど同じことがよくあります。それでも毎回、取引先を選び、品目と金額を入れ、税率を確かめる作業が必要です。</p><ul class="case-detail-list"><li><strong>同じ入力のくり返し</strong>: 取引先・品目・税率を、毎回手で入れ直すのは手間。</li><li><strong>打ち間違いの心配</strong>: 金額や宛先を間違えると、お客様の信用に関わる。</li><li><strong>本業の時間が減る</strong>: 書類づくりに追われると、開発やお客様対応に使う時間が減る。</li></ul></div>
+            </div><div id="sec-2">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">2. 仕組み：freee公式の「MCP」で、AIとfreeeをつなぐ</h2>
+              <div class="case-detail-text"><p>AIがfreeeを操作できるのは、<strong>MCP（エムシーピー）</strong>という仕組みのおかげです。MCPは、AIと外部のサービスをつなぐための共通の決まりで、パソコンのUSBの差し込み口のようなものです。</p><p>freeeは、このMCPの入り口を<strong>公式に</strong>用意しています。Ill（イル）株式会社では、この公式の入り口を使って、AIのClaude（クロード）とfreeeをつないでいます。プログラムを書く必要はなく、Claudeの設定画面でつなぎ、freeeにログインして許可するだけです。</p><p>AIに任せている書類は、次の3種類です。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:520px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">書類</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">AIへの頼み方の例</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">AIがすること</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>見積書</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">「この内容で、A社向けの見積書を作って」</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">取引先を探し、品目と金額を入れて、freeeに見積書を作る</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>納品書</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">「この見積書の内容で、納品書を作って」</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">見積書の品目と金額をもとに、納品書を作る</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>請求書</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">「先月のA社への請求書と同じ内容で、今月分を作って」</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">先月の請求書を読み、日付を今月にして請求書を作る</td></tr></tbody></table></div></div>
+            </div><div id="sec-3">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">3. 守っているルール：AIが作り、人が最終確認してから送る</h2>
+              <div class="case-detail-text"><ol class="case-detail-list" style="padding-left:2rem;"><li><strong>作るのはAI、送るのは人</strong>: AIが作るのはfreeeの中の書類までです。お客様に送る前に、必ず人が最終確認します。</li><li><strong>見るところを決めておく</strong>: 金額・宛先・日付・税率の4点は、毎回人が見ます。</li><li><strong>過去の書類をお手本にする</strong>: AIには、同じ取引先の前回の書類を参考にさせます。品目の書き方や税率のずれが減ります。</li><li><strong>公式の入り口だけを使う</strong>: お金の情報を預けるので、freeeが公式に出している入り口だけを使います。</li></ol><p>AIは便利ですが、似た名前の取引先を取り違えるなど、もっともらしく間違えることがあります。<strong>最後に人の目を通すこと</strong>が、安心して任せるための前提です。</p></div>
+            </div><div id="sec-4">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">4. 毎日の流れ：人は「頼む」と「確かめて送る」だけ</h2>
+              <div class="case-detail-text"><p>人の作業は、AIに作りたい書類を伝えることと、できた書類を確かめて送ることの2つです。取引先や品目を一つずつ選んで入力する作業は、AIが代わりに行います。</p><p>「書類を一から作る」作業が「AIが作った書類を確かめる」作業に変わるので、手間が減り、見るべきところに集中できます。</p></div>
+            </div><div id="sec-5">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">5. ほかの会計・請求書ソフトの場合（2026年12月時点）</h2>
+              <div class="case-detail-text"><p>freee以外のソフトも、MCPへの対応が進んでいます。ただし、AIに任せられる範囲はソフトごとに違います。各社の公式の案内などをもとに、執筆時点の状況をまとめました。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:520px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">ソフト</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">公式のMCP</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">AIでできること（主なもの）</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>freee</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">あり</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">請求書・見積書・納品書の作成、会計の取引の登録など（契約プランで使えない機能あり）</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>Misoca（弥生の請求書サービス）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">あり（試験提供中・有料プランのみ）</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">請求書の作成や確認。見積書・納品書は対象外</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>マネーフォワード クラウド会計</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">あり</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">仕訳（お金の出入りの記録）の登録や、試算表の確認。請求書づくり（クラウド請求書）は公式の案内では対象外</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>弥生会計 Next</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">提供予定</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">2026年12月以降に、AIからの質問への回答や仕訳の入力ができる予定と報じられている</td></tr></tbody></table></div><p>請求書・見積書・納品書をまとめてAIに作らせたい場合は、いまはfreeeがいちばん幅広く対応しています。各社の対応はよく変わるので、使う前に公式の案内を確かめてください。</p></div>
+            </div><div id="sec-6">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">6. 新しいサービスづくり（MVP）への活かし方</h2>
+              <div class="case-detail-text"><p>「AIが作り、最後の確認は人がする」というやり方は、社内の書類や業務の仕組みづくりにもそのまま使えます。MCPに対応していない自社専用の仕組みでも、AIからつなぐための入り口を作れば、同じように使えます。</p><p>Ill（イル）株式会社は、AIを使った開発（Claude Code）とベトナムの開発チームを組み合わせ、試作品（MVP）を10万〜100万円・数日〜数週間から作っています（内容により個別にお見積もりします）。</p></div>
+            </div>
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(148,163,184,0.1); border-radius: 1rem;"><span style="font-size: 1.3rem; font-weight: 700; color: var(--color-cyan); display: block; margin-bottom: 1rem;">用語かんたん解説</span><dl style="margin:0;"><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">MCP（エムシーピー）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AIと外部のサービスをつなぐための共通の決まりです。USBの差し込み口のようなものです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">Claude（クロード）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">Anthropic社が提供している対話型のAIです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">freee（フリー）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">会計や請求書づくりができるクラウドのサービスです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">仕訳</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">お金の出入りを、帳簿の決まった形で記録することです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">MVP（エムブイピー）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">最低限の機能だけで作る「試作品」のことです。</dd></dl></div>
+            <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1);">
+              <h3 class="case-detail-section-title">よくある質問（FAQ）</h3>
+              <div class="faq-container">
+                <div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. AIが作った書類を、そのままお客様に送っていますか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. いいえ。AIが作るのはfreeeの中の書類までで、送る前に必ず人が最終確認しています。金額・宛先・日付・税率の4点は毎回見ます。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. freeeとAIをつなぐのに、プログラムの知識は必要ですか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 必要ありません。Claudeの設定画面でfreeeの公式の入り口を追加し、freeeにログインして許可するだけでつながります。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. freee以外のソフトでも、同じことはできますか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. ソフトによります。Misocaは請求書の作成に対応していますが、見積書・納品書は対象外です。MCPのない自社の仕組みは、つなぐ入り口を作ることで対応できます。</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 3.5rem; padding: 2rem; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-cyan); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">RELATED COLUMN</span>
+              <p style="font-size: 1.4rem; color: var(--color-text-secondary); margin-bottom: 1rem;">本事例に関連するAI駆動開発・新規事業開発のノウハウを解説しています。</p>
+              <a href="../column/140-estimate-invoice-auto-creation-system-small-business" style="font-size: 1.5rem; font-weight: 700; color: #38BDF8; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                👉 見積書・請求書を自動で作る社内システムを解説したコラム →
+              </a>
+            </div>
+          </div>
+
+          <div class="case-detail-back-container" style="margin-top: 4rem;">
+            <a href="./" class="btn btn-secondary">実績一覧に戻る</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- related-cases:start -->
+      <section class="case-related" aria-labelledby="case-related-title">
+        <div class="case-related-head">
+          <h2 class="case-related-title" id="case-related-title">ほかの事例</h2>
+          <a class="case-related-all" href="./">事例をすべて見る →</a>
+        </div>
+        <ul class="case-related-list">
+          <li><a href="/cases/claude-code-x-auto-posting">
+            <img src="../illust_case_x_auto_posting_v3.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社内活用 / SNS運用</span><span class="case-related-name">Xの毎日の投稿をAIが用意し、人は承認するだけにした自社事例（Claude×X）</span></span>
+          </a></li>
+          <li><a href="/cases/ai-employee-development">
+            <img src="../illust_case_ai_dev_employee_v2.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社員 / 開発</span><span class="case-related-name">ホームページの修正をAIが進め、人は確認して承認するだけにした自社事例（Claude Code×GitHub）</span></span>
+          </a></li>
+          <li><a href="/cases/ai-employee-marketing">
+            <img src="../illust_case_ai_marketing_employee_v2.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社員 / マーケティング</span><span class="case-related-name">コラムの企画・公開・検索データの分析をAIが回し、人は判断だけにした自社事例（Claude×Search Console）</span></span>
+          </a></li>
+        </ul>
+      </section>
+      <!-- related-cases:end -->
+
+      <div class="glass-panel cases-cta" style="margin-top: 6rem;">
+        <h3 class="cases-cta-title">
+          AI駆動開発・MVP開発のご相談・無料お見積もり
+        </h3>
+        <p class="cases-cta-desc">
+          新規Webアプリ・iOS/Androidアプリを、Claude Codeを活用したAI駆動開発とベトナムのオフショアチームで開発します。<br>
+          <span class="gradient-text" style="font-weight: 700;">MVPは10万〜100万円、数日〜数週間から。要件により個別にお見積もりします。</span>
+        </p>
+        <div class="cases-cta-buttons">
+          <a href="../#contact" class="btn btn-primary">無料で相談する</a>
+          <a href="../#services" class="btn btn-secondary">サービス内容を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../" class="logo footer-logo">
+            <div class="logo-icon">
+              <!-- SVG Logo -->
+              <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+              </svg>
+            </div>
+            <div class="logo-text">ILL<span>INC.</span></div>
+          </a>
+          <p class="footer-desc">
+            システム開発、インフラ構築、DX支援から生成AI戦略まで。本質価値にフォーカスし、スピーディーかつミニマルな設計でお客様の変革を実現します。
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="footer-list-title">Corporate</h4>
+            <ul class="footer-list">
+              <li><a href="../#hero" class="footer-link">ホーム</a></li>
+              <li><a href="../#concept" class="footer-link">理念</a></li>
+              <li><a href="../#services" class="footer-link">事業紹介</a></li>
+              <li><a href="./" class="footer-link">事例</a></li>
+              <li><a href="../#offshore" class="footer-link">グローバル開発</a></li>
+              <li><a href="../column/" class="footer-link">コラム</a></li>
+              <li><a href="../#profile" class="footer-link">会社概要</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-list-title">Services</h4>
+            <ul class="footer-list">
+              <li><a href="../#services" class="footer-link">システム・アプリ受託開発</a></li>
+              <li><a href="../#services" class="footer-link">生成AI導入・開発</a></li>
+              <li><a href="../#services" class="footer-link">DX / AIX支援</a></li>
+              <li><a href="../#services" class="footer-link">HP・LP制作</a></li>
+              <li><a href="../#services" class="footer-link">ITコンサルティング</a></li>
+              <li><a href="../#services" class="footer-link">インフラ構築・移行</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Ill inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client JavaScript -->
+  <script defer src="../script.js?v=65"></script>
+  <!-- Floating Theme Switcher -->
+  <button class="theme-switch-btn" id="theme-switch" aria-label="テーマ切り替え">
+    <!-- Moon Icon for switching to dark theme -->
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <!-- Sun Icon for switching to light theme -->
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+</body>
+</html>
