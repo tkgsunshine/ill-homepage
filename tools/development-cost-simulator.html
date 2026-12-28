@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アプリ・システム開発費用シミュレーター｜画面と機能を選ぶだけで規模の目安がわかる（無料）</title>
+  <meta name="description" content="作りたいアプリやシステムの画面数・機能・使う人の種類を選ぶだけで、開発の規模と費用の目安（MVP・標準・大規模）がわかる無料のシミュレーターです。登録不要。後回しにできる機能も表示します。">
+  <meta name="author" content="Ill inc. 編集部">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ill-inc.net/tools/development-cost-simulator">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="アプリ・システム開発費用シミュレーター｜画面と機能を選ぶだけで規模の目安がわかる（無料）">
+  <meta property="og:description" content="作りたいアプリやシステムの画面数・機能・使う人の種類を選ぶだけで、開発の規模と費用の目安（MVP・標準・大規模）がわかる無料のシミュレーターです。登録不要。後回しにできる機能も表示します。">
+  <meta property="og:url" content="https://www.ill-inc.net/tools/development-cost-simulator">
+  <meta property="og:site_name" content="Ill inc.">
+  <meta property="og:image" content="https://www.ill-inc.net/ogp.png?v=1">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="アプリ・システム開発費用シミュレーター｜画面と機能を選ぶだけで規模の目安がわかる（無料）">
+  <meta name="twitter:description" content="作りたいアプリやシステムの画面数・機能・使う人の種類を選ぶだけで、開発の規模と費用の目安（MVP・標準・大規模）がわかる無料のシミュレーターです。登録不要。後回しにできる機能も表示します。">
+  <meta name="twitter:image" content="https://www.ill-inc.net/ogp.png?v=1">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=66">
+  <link rel="stylesheet" href="/resources.css?v=1">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "アプリ・システム開発費用シミュレーター",
+      "description": "作りたいアプリやシステムの画面数・機能・使う人の種類を選ぶだけで、開発の規模と費用の目安（MVP・標準・大規模）がわかる無料のシミュレーターです。登録不要。後回しにできる機能も表示します。",
+      "url": "https://www.ill-inc.net/tools/development-cost-simulator",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社",
+        "url": "https://www.ill-inc.net/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ill-inc.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "アプリ・システム開発費用シミュレーター",
+          "item": "https://www.ill-inc.net/tools/development-cost-simulator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "シミュレーターの結果は、そのまま見積もり金額になりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "なりません。結果は、Ill（イル）株式会社の価格帯に当てはめた目安です。同じ画面数でも中の処理によって費用は変わるため、実際の金額は内容を伺ってから個別にお見積もりします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "入力した内容は、どこかに送信されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送信されません。計算はすべてお使いのブラウザの中で行います。「この内容で相談する」を押したときだけ、選んだ内容を問い合わせフォームの本文に入れます。送るかどうかは、フォームで確認してから決められます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "画面の数が分からないときは、どうすればよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「まだ分からない」を選ぶと、6〜15画面として計算します。お客様が最初に使う場面を、朝から順に書き出すと、必要な画面が見えてきます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "結果が大規模になりました。小さく始めることはできますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。最初に確かめたいことに必要な機能だけを残せば、MVPとして始められることがよくあります。結果の画面に、後回しにしやすい機能を表示しています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": { "and": [ { "href_matches": "/*" }, { "not": { "href_matches": "/*#*" } } ] },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="theme-light resource-page">
+
+  <div class="secondary-orbs"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="/" class="logo" id="logo">
+        <div class="logo-icon">
+          <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--color-pink)" />
+                <stop offset="0.5" stop-color="var(--color-purple)" />
+                <stop offset="1" stop-color="var(--color-cyan)" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <div class="logo-text">ILL<span>INC.</span></div>
+      </a>
+
+      <nav class="nav" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="/#hero" class="nav-link active">ホーム</a></li>
+          <li><a href="/#concept" class="nav-link active">理念</a></li>
+          <li><a href="/#services" class="nav-link active">事業紹介</a></li>
+          <li><a href="/cases/" class="nav-link">事例</a></li>
+          <li><a href="/#offshore" class="nav-link active">グローバル開発</a></li>
+          <li><a href="/column/" class="nav-link">コラム</a></li>
+          <li><a href="/#profile" class="nav-link active">会社概要</a></li>
+        </ul>
+        <a href="/#contact" class="btn btn-secondary">お問い合わせ</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+        <span class="menu-toggle-lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 10rem;">
+    <div class="container">
+
+      <div class="breadcrumbs">
+        <span class="breadcrumb-item"><a href="/">Home</a></span>
+        <span class="breadcrumb-separator">&gt;</span>
+        <span class="breadcrumb-item">開発費用シミュレーター</span>
+      </div>
+
+      <header class="article-header">
+        <span class="article-category">無料ツール</span>
+        <h1 class="article-title">アプリ・システム開発費用シミュレーター</h1>
+        <div class="article-meta-info">
+          <div class="article-meta-item"><span>更新日: 2026.12.28</span></div>
+          <div class="article-meta-item"><span>著者: Ill inc. 編集部</span></div>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <main class="article-body">
+          <div class="answer-box" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 4px solid var(--color-cyan); border-radius: 1.2rem; padding: 2rem 2.4rem; margin-bottom: 3.2rem;">
+            <p style="font-weight: 700; font-size: 1.6rem; margin: 0 0 0.8rem;">このツールでわかること</p>
+            <p style="margin: 0; line-height: 1.9;">6つの質問に答えると、作りたいものが「MVP（10万〜100万円・数日〜数週間）」「標準（100万〜300万円・目安・約1〜2ヶ月）」「大規模（個別見積もり）」のどれに近いかがわかります。規模を大きくしている機能と、最初は後回しにできる機能も表示します。登録は不要で、入力した内容は送信されません。</p>
+          </div>
+          <div class="sim" id="cost-sim">
+            <form class="sim-form" id="sim-form" novalidate>
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">1</span>何を作りますか？</legend>
+                <label class="sim-opt"><input type="radio" name="kind" value="web" checked><span>Webアプリ（ブラウザで使うサービス）</span></label>
+                <label class="sim-opt"><input type="radio" name="kind" value="app"><span>スマホアプリ（iPhone・Androidの両方）</span></label>
+                <label class="sim-opt"><input type="radio" name="kind" value="both"><span>Webとスマホアプリの両方</span></label>
+                <label class="sim-opt"><input type="radio" name="kind" value="internal"><span>社内で使う業務システム</span></label>
+              </fieldset>
+
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">2</span>最初の目的は？</legend>
+                <label class="sim-opt"><input type="radio" name="goal" value="mvp" checked><span>まず小さく作って、需要を確かめたい</span></label>
+                <label class="sim-opt"><input type="radio" name="goal" value="full"><span>最初から本格的に運用したい</span></label>
+              </fieldset>
+
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">3</span>画面の数は、だいたいいくつですか？</legend>
+                <p class="sim-hint">ログイン、一覧、詳細、入力など、1ページを1つと数えます。管理用の画面も含みます。</p>
+                <label class="sim-opt"><input type="radio" name="screens" value="0" checked><span>5画面まで</span></label>
+                <label class="sim-opt"><input type="radio" name="screens" value="2"><span>6〜15画面</span></label>
+                <label class="sim-opt"><input type="radio" name="screens" value="5"><span>16〜30画面</span></label>
+                <label class="sim-opt"><input type="radio" name="screens" value="9"><span>31画面以上</span></label>
+                <label class="sim-opt"><input type="radio" name="screens" value="2" data-unknown="1"><span>まだ分からない</span></label>
+              </fieldset>
+
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">4</span>必要な機能を選んでください（いくつでも）</legend>
+                <div class="sim-grid">
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="login" data-pt="1" data-core="1"><span>ログイン・会員登録</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="admin" data-pt="1" data-core="1"><span>運営者用の管理画面</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="pay" data-pt="2"><span>決済（カード払い・月額課金）</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="booking" data-pt="2"><span>予約・カレンダー</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="chat" data-pt="2"><span>チャット・メッセージ</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="notify" data-pt="1"><span>通知（メール・プッシュ通知）</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="map" data-pt="1"><span>地図・位置情報</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="upload" data-pt="1"><span>写真・動画のアップロード</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="ai" data-pt="2"><span>AI機能（文章の作成・要約・回答など）</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="integration" data-pt="2"><span>ほかのサービス・社内システムとの連携</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="i18n" data-pt="1"><span>多言語対応</span></label>
+                  <label class="sim-opt"><input type="checkbox" name="feat" value="report" data-pt="1"><span>集計・グラフ・帳票の出力</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">5</span>使う人の種類は？</legend>
+                <p class="sim-hint">「お客様」と「運営者」なら2種類です。役割ごとに見える画面が変わるほど、作る量が増えます。</p>
+                <label class="sim-opt"><input type="radio" name="roles" value="0" checked><span>1種類</span></label>
+                <label class="sim-opt"><input type="radio" name="roles" value="1"><span>2種類（例：お客様と運営者）</span></label>
+                <label class="sim-opt"><input type="radio" name="roles" value="3"><span>3種類以上（例：利用者・店舗・運営者）</span></label>
+              </fieldset>
+
+              <fieldset class="sim-q">
+                <legend><span class="sim-num">6</span>そのほか、当てはまるもの（いくつでも）</legend>
+                <label class="sim-opt"><input type="checkbox" name="extra" value="design" data-pt="1"><span>デザインを一から作りたい（既製の部品は使わない）</span></label>
+                <label class="sim-opt"><input type="checkbox" name="extra" value="migration" data-pt="2"><span>今あるシステムやExcelからデータを移したい</span></label>
+                <label class="sim-opt"><input type="checkbox" name="extra" value="strict" data-pt="3"><span>医療・金融など、業界の厳しい安全基準を守る必要がある</span></label>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary sim-submit">結果を見る</button>
+            </form>
+
+            <div class="sim-result" id="sim-result" hidden aria-live="polite">
+              <p class="sim-result-label">あなたの計画の規模の目安</p>
+              <p class="sim-band" id="sim-band"></p>
+              <p class="sim-price" id="sim-price"></p>
+              <div class="sim-meter" aria-hidden="true"><span id="sim-meter-bar"></span></div>
+              <div class="sim-block">
+                <h3>規模を大きくしている要素</h3>
+                <ul id="sim-factors"></ul>
+              </div>
+              <div class="sim-block" id="sim-cut-wrap">
+                <h3>MVPに近づけるなら、後回しにできるもの</h3>
+                <ul id="sim-cut"></ul>
+              </div>
+              <p class="sim-note">結果は、Ill（イル）株式会社の価格帯に当てはめた目安です。実際の金額は、内容を伺ってから個別にお見積もりします。選んだ内容は、このブラウザの外には送信していません。</p>
+              <div class="sim-actions">
+                <button type="button" class="btn btn-primary" id="sim-consult">この内容で相談する</button>
+                <button type="button" class="btn btn-secondary" id="sim-copy">内容をコピーする</button>
+              </div>
+              <p class="sim-copied" id="sim-copied" hidden>コピーしました。見積もりの依頼メールに貼り付けて使えます。</p>
+            </div>
+          </div>
+
+          <div class="toc-box">
+            <div class="toc-title">目次</div>
+            <ul class="toc-list">
+              <li><a href="#sec-1">1. このシミュレーターの考え方</a></li>
+              <li><a href="#sec-2">2. 結果の3つの規模と、価格帯</a></li>
+              <li><a href="#sec-3">3. 結果が「標準」「大規模」だったときの考え方</a></li>
+              <li><a href="#sec-4">4. 見積もりを依頼するときの使い方</a></li>
+              <li><a href="#sec-5">5. 費用に入らないもの（あとからかかるお金）</a></li>
+              <li><a href="#section-faq">よくある質問</a></li>
+            </ul>
+          </div>
+
+          <h2 id="sec-1">1. このシミュレーターの考え方</h2>
+          <p>開発費は、<strong>何を、いくつ作るか</strong>でほぼ決まります。このツールは、次の4つを数えて点数にし、規模の目安を出します。</p>
+          <div class="article-table-wrapper"><table class="article-table"><thead><tr><th>数えるもの</th><th>理由</th></tr></thead><tbody>
+          <tr><td><strong>画面の数</strong></td><td>画面ごとに、見た目と動きを作る作業が発生します。</td></tr>
+          <tr><td><strong>機能の種類</strong></td><td>決済・予約・チャット・AIなどは、画面の裏の仕組みが大きくなります。</td></tr>
+          <tr><td><strong>使う人の種類</strong></td><td>役割ごとに、見せる情報と操作できることを分ける必要があります。</td></tr>
+          <tr><td><strong>作り方の条件</strong></td><td>スマホアプリの両OS対応、データ移行、業界の安全基準は、確認とテストの量を増やします。</td></tr>
+          </tbody></table></div>
+          <p>数え方の詳しい手順は、<a href="/column/145-estimate-development-cost-by-screens-and-features">画面の数と機能の数を数えて、開発費の見当をつける方法</a>で解説しています。</p>
+
+          <h2 id="sec-2">2. 結果の3つの規模と、価格帯</h2>
+          <div class="article-table-wrapper"><table class="article-table"><thead><tr><th>規模</th><th>よくある内容</th><th>Ill（イル）株式会社の価格帯</th></tr></thead><tbody>
+          <tr><td><strong>MVP（小さく試す版）</strong></td><td>1つの悩みに絞った、5〜10画面ほどのサービス。ログインと簡単な管理画面まで。</td><td>10万〜100万円・数日〜数週間</td></tr>
+          <tr><td><strong>標準</strong></td><td>決済や予約などの仕組みがあり、お客様と運営者で画面が分かれる。</td><td>100万〜300万円（目安・約1〜2ヶ月）</td></tr>
+          <tr><td><strong>大規模</strong></td><td>多くの画面、複数の役割、社内システムとの連携、業界の厳しい基準がある。</td><td>要件により個別見積もり</td></tr>
+          </tbody></table></div>
+          <p>同じ画面数でも、中の処理が複雑だと費用は上がります。<strong>結果は「どの価格帯の話になりそうか」をつかむための目安</strong>として使ってください。</p>
+
+          <h2 id="sec-3">3. 結果が「標準」「大規模」だったときの考え方</h2>
+          <p>結果が大きく出ても、すぐに予算を増やす必要はありません。新しい事業なら、<strong>最初に確かめたいことに必要な機能だけ</strong>を残すと、MVPに収まることがよくあります。</p>
+          <ul>
+          <li><strong>決済</strong>：最初は請求書払いや、既製の決済ページへのリンクで代わりにできることがあります。</li>
+          <li><strong>チャット</strong>：最初はメールやLINEの公式アカウントでやり取りし、利用が増えてから作ります。</li>
+          <li><strong>多言語</strong>：最初の市場を1つに決め、反応を見てから広げます。</li>
+          <li><strong>管理画面</strong>：最初は表計算ソフトで管理し、作業が増えてから画面にします。</li>
+          </ul>
+          <p>後回しにする考え方は、<a href="/column/133-mvp-not-to-do-list-scope-control">MVPの「やらないことリスト」</a>と<a href="/column/109-mvp-use-existing-services-auth-payment">MVP開発で自作しない方がよい機能</a>で詳しく書いています。</p>
+          <p>社内の業務システムで結果が大きく出たときは、<strong>いちばん時間がかかっている作業から1つずつ</strong>システムにする進め方があります（<a href="/column/128-smb-systemization-priority-where-to-start">業務システム化の優先順位</a>）。</p>
+
+          <h2 id="sec-4">4. 見積もりを依頼するときの使い方</h2>
+          <p>結果の画面で「内容をコピーする」を押すと、選んだ内容が文章になります。開発会社への最初の依頼メールに貼り付けると、<strong>何を作りたいかが伝わりやすくなり</strong>、見積もりの比較もしやすくなります。</p>
+          <p>複数の会社に頼むときは、同じ内容を渡して比べましょう（<a href="/column/151-multiple-quotes-compare-same-conditions">相見積もりは条件をそろえて比べる</a>）。依頼メールの書き方は<a href="/column/118-first-request-email-to-dev-company-for-individuals">開発会社への最初の依頼メールの書き方</a>にまとめています。</p>
+
+          <h2 id="sec-5">5. 費用に入らないもの（あとからかかるお金）</h2>
+          <p>このツールの結果は、<strong>作る費用</strong>の目安です。公開したあとには、次のような費用が毎月かかります。</p>
+          <ul>
+          <li>サーバー・データベースなどの利用料</li>
+          <li>AI機能の利用料（使った回数に応じて増えます。<a href="/column/163-ai-feature-monthly-usage-cost-estimate">AI機能の毎月の利用料の見積もり方</a>）</li>
+          <li>アプリストアの登録料、決済サービスの手数料</li>
+          <li>不具合の修正やOSの更新への対応（<a href="/column/085-app-maintenance-operation-cost-annual">アプリの保守・運用費用</a>）</li>
+          </ul>
+          <p>Ill（イル）株式会社には、月額数万円からの継続保守プランがあります（条件は個別にご案内します）。</p>
+
+          <h2 id="section-faq">よくある質問</h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <h3>シミュレーターの結果は、そのまま見積もり金額になりますか？</h3>
+              <p>なりません。結果は、Ill（イル）株式会社の価格帯に当てはめた目安です。同じ画面数でも中の処理によって費用は変わるため、実際の金額は内容を伺ってから個別にお見積もりします。</p>
+            </div>
+            <div class="faq-item">
+              <h3>入力した内容は、どこかに送信されますか？</h3>
+              <p>送信されません。計算はすべてお使いのブラウザの中で行います。「この内容で相談する」を押したときだけ、選んだ内容を問い合わせフォームの本文に入れます。送るかどうかは、フォームで確認してから決められます。</p>
+            </div>
+            <div class="faq-item">
+              <h3>画面の数が分からないときは、どうすればよいですか？</h3>
+              <p>「まだ分からない」を選ぶと、6〜15画面として計算します。お客様が最初に使う場面を、朝から順に書き出すと、必要な画面が見えてきます。</p>
+            </div>
+            <div class="faq-item">
+              <h3>結果が大規模になりました。小さく始めることはできますか？</h3>
+              <p>できます。最初に確かめたいことに必要な機能だけを残せば、MVPとして始められることがよくあります。結果の画面に、後回しにしやすい機能を表示しています。</p>
+            </div>
+          </div>
+
+          <div class="article-bottom-cta">
+            <div class="cta-badge">
+              <span class="badge-dot"></span>無料相談・相見積もり歓迎
+            </div>
+            <h3 class="cta-title">結果をもとに、作る範囲を一緒に決めませんか</h3>
+            <p class="cta-desc">
+              Claude Codeを使ったAI駆動開発と、ベトナムのオフショア開発チームで作ります。MVPは10万〜100万円・数日〜数週間から。要件により個別にお見積もりします。
+            </p>
+            <div class="cta-check-pills">
+              <span class="cta-check-pill"><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>作る範囲の整理から相談できます</span>
+              <span class="cta-check-pill"><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>他社見積もりの見方も相談できます</span>
+            </div>
+            <div class="cta-buttons">
+              <a href="/#contact" class="btn btn-primary btn-cta-primary">
+                無料で相談する <span class="arrow">→</span>
+              </a>
+            </div>
+            <p class="cta-microcopy">
+              <span>🔒</span> オンライン相談対応・無理な営業はいたしません
+            </p>
+          </div>
+
+        </main>
+
+        <aside class="sidebar">
+          <div class="sidebar-box glass-card author-profile">
+            <div class="author-avatar">Ill</div>
+            <h3 class="author-name">Ill inc. 編集部</h3>
+            <p class="author-role">Ill（イル）株式会社 編集部</p>
+            <p class="author-bio">
+              Ill（イル）株式会社の編集部です。Claude Codeを使ったAI駆動開発と、ベトナムのオフショア開発チームを組み合わせ、新規開発（Web・iOS/Android）と業務システムの進め方・費用の考え方を発信しています。
+              <a href="/#profile">会社概要を見る</a>
+            </p>
+          </div>
+
+          <div class="sidebar-box glass-card">
+            <h3 class="sidebar-title">費用を考えるときに役立つ記事</h3>
+            <ul class="related-list">
+              <li class="related-item"><a href="/column/145-estimate-development-cost-by-screens-and-features"><span class="related-item-title">画面の数と機能の数を数えて、開発費の見当をつける方法</span></a></li>
+              <li class="related-item"><a href="/column/095-mvp-development-cost-10-to-100man-what-you-can-build"><span class="related-item-title">MVP開発は10万〜100万円で何が作れる？</span></a></li>
+              <li class="related-item"><a href="/column/081-app-development-cost-ios-android-market-price"><span class="related-item-title">アプリ開発の費用相場を規模別に解説</span></a></li>
+              <li class="related-item"><a href="/column/083-web-system-development-cost-market-price"><span class="related-item-title">業務システム・Webシステムの開発費用相場</span></a></li>
+              <li class="related-item"><a href="/column/how-to-reduce-system-development-cost"><span class="related-item-title">システム開発費用を抑える方法</span></a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-box glass-card sidebar-cta">
+            <h3 class="sidebar-title">開発費用の目安</h3>
+            <ul class="sidebar-cta-points">
+              <li class="sidebar-cta-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>MVP：10万〜100万円（数日〜数週間）</span></li>
+              <li class="sidebar-cta-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>標準：100万〜300万円（目安・約1〜2ヶ月）</span></li>
+              <li class="sidebar-cta-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>大規模：要件により個別見積もり</span></li>
+            </ul>
+            <a href="/tools/development-cost-simulator" class="btn sidebar-cta-btn">
+              費用シミュレーターで調べる <span class="arrow">→</span>
+            </a>
+            <span class="sidebar-cta-note">無料・登録なしで使えます</span>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="logo footer-logo">
+            <div class="logo-icon">
+              <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+              </svg>
+            </div>
+            <div class="logo-text">ILL<span>INC.</span></div>
+          </a>
+          <p class="footer-desc">
+            システム開発、インフラ構築、DX支援から生成AI戦略まで。本質価値にフォーカスし、スピーディーかつミニマルな設計でお客様の変革を実現します。
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="footer-list-title">Corporate</h4>
+            <ul class="footer-list">
+              <li><a href="/#hero" class="footer-link">ホーム</a></li>
+              <li><a href="/#services" class="footer-link">事業紹介</a></li>
+              <li><a href="/cases/" class="footer-link">事例</a></li>
+              <li><a href="/column/" class="footer-link">コラム</a></li>
+              <li><a href="/#profile" class="footer-link">会社概要</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-list-title">Resources</h4>
+            <ul class="footer-list">
+              <li><a href="/tools/development-cost-simulator" class="footer-link">開発費用シミュレーター</a></li>
+              <li><a href="/data/system-development-statistics" class="footer-link">システム開発・AI活用の統計データ</a></li>
+              <li><a href="/industries/" class="footer-link">業種別のシステム開発</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Ill inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="/script.js?v=66"></script>
+  <script defer src="/tools/cost-simulator.js?v=1"></script>
+  <button class="theme-switch-btn" id="theme-switch" aria-label="テーマ切り替え">
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+</body>
+</html>

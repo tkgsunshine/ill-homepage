@@ -1,0 +1,78 @@
+/* ツール・統計データ・業種別ページ（tools/ data/ industries/）用の追加スタイル */
+
+/* --- 開発費用シミュレーター --- */
+.sim { margin: 0 0 4rem; }
+.sim-form {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.6rem;
+  padding: 2.4rem;
+}
+.sim-q { border: 0; margin: 0 0 2.4rem; padding: 0; min-width: 0; }
+.sim-q legend {
+  display: flex; align-items: center; gap: 1rem;
+  font-weight: 700; font-size: 1.7rem; margin-bottom: 1rem; color: var(--text-main);
+}
+.sim-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  background: var(--gradient-primary); color: #fff; font-size: 1.4rem; flex-shrink: 0;
+}
+.sim-hint { font-size: 1.4rem; color: var(--text-muted); margin: 0 0 1rem; }
+.sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+.sim-opt {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem 1.2rem; margin-bottom: 0.8rem;
+  border: 1px solid var(--glass-border); border-radius: 1rem;
+  background: var(--bg-subtle); cursor: pointer; font-size: 1.5rem; line-height: 1.6;
+}
+.sim-opt:hover { border-color: var(--glass-border-focus); }
+.sim-opt input { margin-top: 0.45rem; accent-color: var(--color-cyan); width: 1.6rem; height: 1.6rem; flex-shrink: 0; }
+.sim-opt:has(input:checked) { border-color: var(--color-cyan); background: var(--bg-subtle-focus); }
+.sim-submit { width: 100%; }
+.sim-result {
+  margin-top: 2.4rem; padding: 2.4rem;
+  border-radius: 1.6rem; border: 2px solid var(--color-cyan);
+  background: var(--glass-bg); scroll-margin-top: 10rem;
+}
+.sim-result-label { font-size: 1.4rem; color: var(--text-muted); margin: 0 0 0.4rem; }
+.article-body .sim-band { font-size: 2.6rem; font-weight: 800; margin: 0 0 0.4rem; line-height: 1.4; color: var(--text-main); }
+.article-body .sim-price { font-size: 1.7rem; font-weight: 700; color: var(--color-cyan); margin: 0 0 1.6rem; }
+.sim-meter { height: 1rem; border-radius: 1rem; background: var(--bg-subtle-focus); overflow: hidden; margin-bottom: 2rem; }
+.sim-meter span { display: block; height: 100%; width: 0; background: var(--gradient-primary); transition: width 0.6s ease; }
+.sim-block h3 { font-size: 1.6rem; margin: 1.6rem 0 0.8rem; }
+.sim-block ul { margin: 0; padding-left: 2rem; }
+.sim-block li { margin-bottom: 0.4rem; }
+.sim-note { font-size: 1.3rem; color: var(--text-muted); margin: 2rem 0 1.6rem; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.sim-copied { font-size: 1.4rem; color: var(--color-cyan); margin: 1rem 0 0; }
+
+/* --- 統計データ --- */
+.stat-lead { font-size: 1.5rem; color: var(--text-muted); }
+.stat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.6rem 0 2rem; }
+.stat-card {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1.6rem; border-radius: 1.2rem;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+}
+.stat-num { font-size: 2.6rem; font-weight: 800; color: var(--color-cyan); font-family: var(--font-en), var(--font-jp); line-height: 1.2; }
+.stat-cap { font-size: 1.3rem; color: var(--text-muted); line-height: 1.5; }
+.stat-source { font-size: 1.3rem; color: var(--text-muted); border-left: 3px solid var(--glass-border); padding-left: 1rem; }
+.stat-formula {
+  font-weight: 700; font-size: 1.8rem; text-align: center;
+  padding: 1.4rem; border-radius: 1rem; background: var(--bg-subtle-focus);
+}
+
+/* --- 業種別 --- */
+.industry-cases { padding-left: 2rem; }
+.industry-cases li { margin-bottom: 1rem; }
+.industry-hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 1.6rem 0 2.4rem; }
+.industry-hub-card { display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem; text-decoration: none; color: inherit; }
+.industry-hub-name { font-weight: 800; font-size: 1.8rem; color: var(--text-main); }
+.industry-hub-desc { font-size: 1.4rem; color: var(--text-muted); line-height: 1.7; }
+
+@media (max-width: 768px) {
+  .sim-form, .sim-result { padding: 1.6rem; }
+  .sim-grid, .stat-cards, .industry-hub { grid-template-columns: minmax(0, 1fr); }
+  .sim-band { font-size: 2.2rem; }
+}
