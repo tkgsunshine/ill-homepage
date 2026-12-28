@@ -878,11 +878,6 @@ BANNER_DATA = {
         "lines": ("freeeの請求書をAIで作る", "話しかけるだけで下書き、送る前は人が確認"),
         "theme": "ai",
         "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う")
-    },
-    "220-microsoft-clarity-claude-in-chrome-analysis.html": {
-        "lines": ("Clarityの録画をAIで分析する", "無料で操作を録画し、つまずきを見つける"),
-        "theme": "ai",
-        "takeaways": ("導入はコードを貼るだけ", "録画は30日で大半が消える", "直すかどうかは人が決める")
     }
 }
 
@@ -926,12 +921,6 @@ CLAUDE_CODE_SERIES = {
         "takeaways": ("過去の請求書をお手本にする", "下書きはAI、確認は人", "公式のMCPだけを使う"),
         "window_label": "Claude × freee",
         "terminal": (("ask", "先月と同じ内容で請求書を"), ("done", "先月の請求書を読む"), ("done", "今月分の下書きを作成"), ("human", "送る前に人が確認")),
-    },
-    "220-microsoft-clarity-claude-in-chrome-analysis.html": {
-        "lines": ("Clarityの録画を", "AIに見てもらう"),
-        "takeaways": ("導入はコードを貼るだけ", "録画は無料、30日間残る", "直すかどうかは人が決める"),
-        "window_label": "Claude in Chrome × Clarity",
-        "terminal": (("ask", "迷った人の録画を見て"), ("done", "録画10本を再生"), ("done", "止まった場所を整理"), ("human", "直すかは人が決める")),
     },
 }
 
