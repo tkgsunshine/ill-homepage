@@ -169,11 +169,74 @@
 
       <!-- Articles Grid -->
       <div class="column-grid">
+        <article class="column-card glass-card reveal" data-category="spec-design">
+          <a href="/column/216-ai-requirements-design-docs-to-implementation" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
+            <div class="column-card-image">
+              <span class="column-card-badge">仕様策定・要件定義</span>
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること」のビジュアルバナー">
+  <defs>
+    <pattern id="ccdots_216_ai_requirements_design_docs_to_implementation" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="ccshadow_216_ai_requirements_design_docs_to_implementation" x="-60" y="-40" width="494" height="420" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1C22" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="428" fill="#F4F0E8"/>
+  <rect width="1000" height="428" fill="url(#ccdots_216_ai_requirements_design_docs_to_implementation)"/>
+  <rect width="1000" height="6" fill="#C8553D"/>
+
+  <!-- 左: 見出し・要点（左上は一覧でカテゴリの札が重なるので空けておく） -->
+  <g transform="translate(64, 0)">
+    <text x="0" y="172" font-family="'Noto Sans JP', sans-serif" font-size="40" font-weight="900" fill="#1A1C22">設計書をAIで作り</text>
+    <text x="0" y="228" font-family="'Noto Sans JP', sans-serif" font-size="40" font-weight="900" fill="#C8553D">そのまま実装へつなぐ</text>
+    <rect x="0" y="254" width="56" height="3" fill="#1A1C22"/>
+    <text x="0" y="300" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">01</tspan><tspan dx="12">資料はAIが下書き、人が決める</tspan></text>
+    <text x="0" y="334" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">02</tspan><tspan dx="12">設計書がAIへの指示書になる</tspan></text>
+    <text x="0" y="368" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">03</tspan><tspan dx="12">変更は設計書から直す</tspan></text>
+  </g>
+
+  <!-- 右: AIと人の分担が見える作業画面 -->
+  <g transform="translate(566, 58)" filter="url(#ccshadow_216_ai_requirements_design_docs_to_implementation)">
+    <rect width="374" height="312" rx="16" fill="#1E2027"/>
+    <path d="M16 0H358A16 16 0 0 1 374 16V44H0V16A16 16 0 0 1 16 0Z" fill="#2A2D36"/>
+    <circle cx="24" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="42" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="60" cy="22" r="5.5" fill="#4A4F5B"/>
+    <text x="187" y="27" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="14" font-weight="700" fill="#8A909C" letter-spacing="0.02em">Claude Code<tspan font-family="'Noto Sans JP', sans-serif" dx="6">で自動化</tspan></text>
+    <line x1="24" y1="220" x2="350" y2="220" stroke="#3A3E49" stroke-dasharray="4 6"/>
+    <text x="28" y="102" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#C8553D">&gt;</text>
+    <text x="64" y="102" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#F4F0E8">設計書どおりに作って</text>
+    <text x="28" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#7CC4A2">✓</text>
+    <text x="64" y="152" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="500" fill="#C9CDD6">要件と設計書を読む</text>
+    <text x="28" y="202" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#7CC4A2">✓</text>
+    <text x="64" y="202" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="500" fill="#C9CDD6">画面と処理を実装</text>
+    <rect x="24" y="232" width="26" height="26" rx="6" fill="#F2C27B"/>
+    <text x="37" y="251" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="16" font-weight="900" fill="#1A1C22">人</text>
+    <text x="64" y="252" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#F2C27B">変更は設計書から直す</text>
+    <rect x="28" y="266" width="11" height="20" fill="#C8553D"/>
+  </g>
+</svg>
+            </div>
+          </a>
+          <div class="column-card-content">
+            <div class="column-card-meta">
+              <time datetime="2026-12-29">2026.12.29</time>
+            </div>
+            <a href="/column/216-ai-requirements-design-docs-to-implementation" style="text-decoration: none;">
+              <h2 class="column-card-title">要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること</h2>
+            </a>
+            <p class="column-card-excerpt">要件定義や設計書などの資料づくりを、AIに下書きさせて速く進める方法を解説します。AIが作れる資料、人が決めること、設計書からAIが実装するまでの流れ、費用の目安をまとめました。</p>
+            <a href="/column/216-ai-requirements-design-docs-to-implementation" class="column-card-link">記事を読む</a>
+          </div>
+        </article>
+
         <article class="column-card glass-card reveal" data-category="gen-ai">
           <a href="/column/215-ai-vulnerability-check-auto-fix" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
               <span class="column-card-badge">生成AI・先端技術</span>
-              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「脆弱性対策をAIで自動化する｜発見から修正案・反映まで、人の確認つきで回す仕組み」のビジュアルバナー">
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「脆弱性対策をAIで自動化する｜発見から修正案・反映まで、人の確認つきで回す仕組み」のビジュアルバナー">
   <defs>
     <pattern id="ccdots_215_ai_vulnerability_check_auto_fix" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
@@ -796,7 +859,7 @@
           <a href="/column/185-client-quick-decisions-shorten-ai-development" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
               <span class="column-card-badge">生成AI・先端技術</span>
-              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「AI駆動開発で納期を短縮するには｜発注者の確認と判断の速さが決め手になる」のビジュアルバナー">
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「AI駆動開発で納期を短縮するには｜発注者の確認と判断の速さが決め手になる」のビジュアルバナー">
   <defs>
     <pattern id="ccdots_185_client_quick_decisions_shorten_ai_development" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
@@ -1489,7 +1552,7 @@
           <a href="/column/175-sample-data-speeds-up-ai-driven-development" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
               <span class="column-card-badge">生成AI・先端技術</span>
-              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「本物に近い見本のデータを渡して、AI駆動開発を早く正確に進める」のビジュアルバナー">
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「本物に近い見本のデータを渡して、AI駆動開発を早く正確に進める」のビジュアルバナー">
   <defs>
     <pattern id="ccdots_175_sample_data_speeds_up_ai_driven_development" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
@@ -3686,11 +3749,11 @@
 
   <!-- Pure Content: Clean Typography & Key Bullets Only -->
   <g transform="translate(100, 0)">
-    <text x="0" y="165" fill="#FFFFFF" font-size="40" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      作ったシステムの説明書と引き継ぎ資料を
+    <text x="0" y="165" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
+      システム運用の引継ぎ項目｜納品時に
     </text>
-    <text x="0" y="225" fill="#FFFFFF" font-size="40" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      <tspan fill="#38BDF8">納品時に必ずそろえる｜中小企業の備え</tspan>
+    <text x="0" y="225" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
+      <tspan fill="#38BDF8">そろえる説明書・引き継ぎ資料のチェックリスト</tspan>
     </text>
 
     <!-- Key Takeaways Bullets (Enlarged 2-Line Subtitle: font-size 24px) -->
@@ -4142,7 +4205,7 @@
           <a href="/column/137-check-ai-driven-development-progress-as-client" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
               <span class="column-card-badge">生成AI・先端技術</span>
-              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「AI駆動開発の進み具合を、発注者が自分で確認する5つの方法」のビジュアルバナー">
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「AI駆動開発の進み具合を、発注者が自分で確認する5つの方法」のビジュアルバナー">
   <defs>
     <pattern id="ccdots_137_check_ai_driven_development_progress_as_client" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
@@ -5779,11 +5842,11 @@
 
   <!-- Pure Content: Clean Typography & Key Bullets Only -->
   <g transform="translate(100, 0)">
-    <text x="0" y="165" fill="#FFFFFF" font-size="40" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      システム開発の期間はどのくらい？規模別の
+    <text x="0" y="165" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
+      システム開発・アプリ開発の期間はどのくらい？規模別の
     </text>
-    <text x="0" y="225" fill="#FFFFFF" font-size="40" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      <tspan fill="#38BDF8">目安と、納期を短縮・遅延を防ぐポイント</tspan>
+    <text x="0" y="225" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
+      <tspan fill="#38BDF8">目安と、納期の短縮・遅れを防ぐポイント</tspan>
     </text>
 
     <!-- Key Takeaways Bullets (Enlarged 2-Line Subtitle: font-size 24px) -->
@@ -7250,10 +7313,10 @@
   <!-- Pure Content: Clean Typography & Key Bullets Only -->
   <g transform="translate(100, 0)">
     <text x="0" y="165" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      システム開発会社の選び方｜失敗し
+      システム開発会社の選び方｜会社の種類・探し方・
     </text>
     <text x="0" y="225" fill="#FFFFFF" font-size="36" font-family="'Noto Sans JP', sans-serif" font-weight="900" letter-spacing="0.02em">
-      <tspan fill="#38BDF8">ない比較ポイント12項目と見極めのチェックリスト</tspan>
+      <tspan fill="#38BDF8">比較ポイント12項目と、避けたい会社のサイン</tspan>
     </text>
 
     <!-- Key Takeaways Bullets (Enlarged 2-Line Subtitle: font-size 24px) -->
@@ -8125,7 +8188,7 @@
           <a href="/column/096-ai-driven-development-claude-code-explained" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
               <span class="column-card-badge">生成AI・先端技術</span>
-              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「AI駆動開発とは？Claude Codeで開発期間と費用を抑える仕組みと、任せてよい範囲」のビジュアルバナー">
+              <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="コラム「AI駆動開発とは？Claude Codeで開発期間と費用を抑える仕組みと、任せてよい範囲」のビジュアルバナー">
   <defs>
     <pattern id="ccdots_096_ai_driven_development_claude_code_explained" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
@@ -10847,7 +10910,7 @@
         <article class="column-card glass-card reveal" data-category="gen-ai">
           <a href="/column/036-2026-smb-agile-mvp-cost-optimization" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
-              <span class="column-card-badge">生成AI・先端技術</span>
+              <span class="column-card-badge">アジャイル・MVP開発 / コスト削減</span>
               
             </div>
           </a>
@@ -10866,7 +10929,7 @@
         <article class="column-card glass-card reveal" data-category="gen-ai">
           <a href="/column/035-2026-genai-b2b-dx-automation" style="display: block; text-decoration: none; overflow: hidden; border-radius: 1.2rem 1.2rem 0 0;">
             <div class="column-card-image">
-              <span class="column-card-badge">生成AI・先端技術</span>
+              <span class="column-card-badge">生成AI / B2B DX</span>
               
             </div>
           </a>

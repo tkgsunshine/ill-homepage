@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること | Ill（イル）株式会社</title>
+  <meta name="description" content="要件定義や設計書などの資料づくりを、AIに下書きさせて速く進める方法を解説します。AIが作れる資料、人が決めること、設計書からAIが実装するまでの流れ、費用の目安をまとめました。">
+  <meta name="keywords" content="要件定義 AI,設計書 AI 作成,上流工程 AI,AI 実装 流れ,AI駆動開発 設計書">
+  <meta name="author" content="Ill inc. 編集部">
+  
+  <!-- Robots config -->
+  <meta name="robots" content="index, follow">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://www.ill-inc.net/column/216-ai-requirements-design-docs-to-implementation">
+  
+  <!-- Open Graph (OGP) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること | Ill inc. コラム">
+  <meta property="og:description" content="要件定義や設計書などの資料づくりを、AIに下書きさせて速く進める方法を解説します。AIが作れる資料、人が決めること、設計書からAIが実装するまでの流れ、費用の目安をまとめました。">
+  <meta property="og:url" content="https://www.ill-inc.net/column/216-ai-requirements-design-docs-to-implementation">
+  <meta property="og:site_name" content="Ill inc.">
+  <meta property="og:image" content="https://www.ill-inc.net/ogp.png?v=1">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること | Ill inc. コラム">
+  <meta name="twitter:description" content="要件定義や設計書などの資料づくりを、AIに下書きさせて速く進める方法を解説します。AIが作れる資料、人が決めること、設計書からAIが実装するまでの流れ、費用の目安をまとめました。">
+  <meta name="twitter:image" content="https://www.ill-inc.net/ogp.png?v=1">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  
+  <!-- CSS Stylesheet -->
+  <!-- Preconnect & Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../style.css?v=66">
+  
+  <!-- JSON-LD Structured Data (Article Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること",
+    "description": "要件定義や設計書などの資料づくりを、AIに下書きさせて速く進める方法を解説します。AIが作れる資料、人が決めること、設計書からAIが実装するまでの流れ、費用の目安をまとめました。",
+    "image": "https://www.ill-inc.net/ogp.png?v=1",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "author": {
+      "@type": "Organization",
+      "name": "Ill（イル）株式会社",
+      "url": "https://www.ill-inc.net/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ill（イル）株式会社",
+      "url": "https://www.ill-inc.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.ill-inc.net/logo-icon.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.ill-inc.net/column/216-ai-requirements-design-docs-to-implementation"
+    }
+  }
+  </script>
+
+  <!-- Speculation Rules for Instant Navigation -->
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/*#*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+
+  <!-- Breadcrumb Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.ill-inc.net/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "コラム",
+      "item": "https://www.ill-inc.net/column/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "要件定義と設計書をAIで速く作る"
+    }
+  ]
+}
+  </script>
+
+  <!-- FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AIが作った要件定義書を、そのまま契約の資料に使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "そのままは、おすすめしません。AIは、話に出なかったことを、もっともらしく補うことがあります。発注者と開発会社が読み合わせ、直したものを正式な資料にしましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "打ち合わせの録音をAIに渡しても大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "使うAIサービスが、預けた情報をどう扱うかを先に確認しましょう。お客様の名前や取引の条件が出てくる場合は、その部分を外してから渡す方法もあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "作っている途中で仕様が変わったら、資料はどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先に設計書を直し、そのあとでAIに作り直させるのが基本です。AIに直させれば、資料の書き換えも短時間で済みます。資料と実物がずれないので、あとから見返しても迷いません。"
+      }
+    }
+  ]
+}
+  </script>
+
+</head>
+<body class="theme-light">
+
+  <div class="secondary-orbs"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="../" class="logo" id="logo">
+        <div class="logo-icon">
+          <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--color-pink)" />
+                <stop offset="0.5" stop-color="var(--color-purple)" />
+                <stop offset="1" stop-color="var(--color-cyan)" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <div class="logo-text">ILL<span>INC.</span></div>
+      </a>
+      
+      <nav class="nav" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../#hero" class="nav-link">ホーム</a></li>
+          <li><a href="../#concept" class="nav-link">理念</a></li>
+          <li><a href="../#services" class="nav-link">事業紹介</a></li>
+          <li><a href="../cases/" class="nav-link">事例</a></li>
+          <li><a href="../#offshore" class="nav-link">グローバル開発</a></li>
+          <li><a href="./" class="nav-link active">コラム</a></li>
+          <li><a href="../#profile" class="nav-link">会社概要</a></li>
+        </ul>
+        <a href="../#contact" class="btn btn-secondary">お問い合わせ</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+        <span class="menu-toggle-lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ARTICLE CONTENT SECTION -->
+  <section class="section" style="padding-top: 10rem;">
+    <div class="container">
+      
+      <div class="breadcrumbs">
+        <span class="breadcrumb-item">要件定義と設計書をAIで速く作る</span>
+      </div>
+
+      <header class="article-header">
+        <span class="article-category">仕様策定・要件定義</span>
+        <h1 class="article-title">要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること</h1>
+        <div class="article-meta-info">
+          <div class="article-meta-item">
+            <span>公開日: 2026.12.29</span>
+          </div>
+          <div class="article-meta-item">
+            <span>著者: Ill inc. 編集部</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Visual Cover SVG -->
+      <div class="article-main-visual">
+        <svg viewBox="0 0 1000 428" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること」のビジュアルバナー">
+  <defs>
+    <pattern id="ccdots_216_ai_requirements_design_docs_to_implementation" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#1A1C22" fill-opacity="0.10"/>
+    </pattern>
+    <filter id="ccshadow_216_ai_requirements_design_docs_to_implementation" x="-60" y="-40" width="494" height="420" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1A1C22" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="428" fill="#F4F0E8"/>
+  <rect width="1000" height="428" fill="url(#ccdots_216_ai_requirements_design_docs_to_implementation)"/>
+  <rect width="1000" height="6" fill="#C8553D"/>
+
+  <!-- 左: 見出し・要点（左上は一覧でカテゴリの札が重なるので空けておく） -->
+  <g transform="translate(64, 0)">
+    <text x="0" y="172" font-family="'Noto Sans JP', sans-serif" font-size="40" font-weight="900" fill="#1A1C22">設計書をAIで作り</text>
+    <text x="0" y="228" font-family="'Noto Sans JP', sans-serif" font-size="40" font-weight="900" fill="#C8553D">そのまま実装へつなぐ</text>
+    <rect x="0" y="254" width="56" height="3" fill="#1A1C22"/>
+    <text x="0" y="300" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">01</tspan><tspan dx="12">資料はAIが下書き、人が決める</tspan></text>
+    <text x="0" y="334" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">02</tspan><tspan dx="12">設計書がAIへの指示書になる</tspan></text>
+    <text x="0" y="368" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#1A1C22" fill-opacity="0.82"><tspan font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="15" fill="#C8553D">03</tspan><tspan dx="12">変更は設計書から直す</tspan></text>
+  </g>
+
+  <!-- 右: AIと人の分担が見える作業画面 -->
+  <g transform="translate(566, 58)" filter="url(#ccshadow_216_ai_requirements_design_docs_to_implementation)">
+    <rect width="374" height="312" rx="16" fill="#1E2027"/>
+    <path d="M16 0H358A16 16 0 0 1 374 16V44H0V16A16 16 0 0 1 16 0Z" fill="#2A2D36"/>
+    <circle cx="24" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="42" cy="22" r="5.5" fill="#4A4F5B"/>
+    <circle cx="60" cy="22" r="5.5" fill="#4A4F5B"/>
+    <text x="187" y="27" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="14" font-weight="700" fill="#8A909C" letter-spacing="0.02em">Claude Code<tspan font-family="'Noto Sans JP', sans-serif" dx="6">で自動化</tspan></text>
+    <line x1="24" y1="220" x2="350" y2="220" stroke="#3A3E49" stroke-dasharray="4 6"/>
+    <text x="28" y="102" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#C8553D">&gt;</text>
+    <text x="64" y="102" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#F4F0E8">設計書どおりに作って</text>
+    <text x="28" y="152" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#7CC4A2">✓</text>
+    <text x="64" y="152" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="500" fill="#C9CDD6">要件と設計書を読む</text>
+    <text x="28" y="202" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Noto Sans JP', monospace" font-size="19" font-weight="700" fill="#7CC4A2">✓</text>
+    <text x="64" y="202" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="500" fill="#C9CDD6">画面と処理を実装</text>
+    <rect x="24" y="232" width="26" height="26" rx="6" fill="#F2C27B"/>
+    <text x="37" y="251" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="16" font-weight="900" fill="#1A1C22">人</text>
+    <text x="64" y="252" font-family="'Noto Sans JP', sans-serif" font-size="19" font-weight="700" fill="#F2C27B">変更は設計書から直す</text>
+    <rect x="28" y="266" width="11" height="20" fill="#C8553D"/>
+  </g>
+</svg>
+      </div>
+
+      <div class="article-layout">
+        <main class="article-body">
+          <div class="answer-box" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-left: 4px solid var(--color-cyan); border-radius: 1.2rem; padding: 2rem 2.4rem; margin-bottom: 3.2rem;">
+            <p style="font-weight: 700; font-size: 1.6rem; margin: 0 0 0.8rem;">この記事の結論</p>
+            <p style="margin: 0; line-height: 1.9;">要件定義や設計書などの資料は、打ち合わせのメモをもとにAIが下書きし、人が中身を決めて確かめます。こうすると、資料が早く仕上がります。できた設計書は、そのままAIへの作業の指示書になり、AIが実装します。資料づくりから実装までを小さく行うMVPは、10万〜100万円（数日〜数週間）が目安です。資料一式をそろえる標準規模は、100万〜300万円（目安・約1〜2ヶ月）です。</p>
+          </div>
+
+          <div class="toc-box">
+            <div class="toc-title">目次</div>
+            <ul class="toc-list">
+              <li><a href="#sec-1">1. 上流工程は、「何を作るか」を決めて書き残す工程</a></li>
+              <li><a href="#sec-2">2. AIが下書きできる資料と、人が確かめること</a></li>
+              <li><a href="#sec-3">3. AIに任せず、人が決めること</a></li>
+              <li><a href="#sec-4">4. 設計書からAIが実装するまでの流れ</a></li>
+              <li><a href="#sec-5">5. 費用と期間にどう効くか</a></li>
+              <li><a href="#sec-6">6. 依頼する前のチェックリスト</a></li>
+              <li><a href="#sec-7">7. 進め方</a></li>
+              <li><a href="#sec-8">用語かんたん解説</a></li>
+              <li><a href="#section-faq">よくある質問</a></li>
+            </ul>
+          </div>
+
+          <h2 id="sec-1">1. 上流工程は、「何を作るか」を決めて書き残す工程</h2>
+          <p>システム開発の<strong>上流工程</strong>とは、作り始める前の段階のことです。何を作るかを決め、資料に書き残します。家づくりでいえば、間取り図を描くところにあたります。</p><p>ここで決めたことがずれていると、作ったあとに直すことになります。<strong>作り直しは、費用と時間がいちばん増えるところ</strong>です。そのため上流工程は大切ですが、資料づくりに何週間もかかるのが悩みでした。</p><p>いまは、この資料づくりをAIに下書きさせられます。中小企業の担当者の方も、新しい事業を始める個人の方も、<strong>早く・安く・ずれなく</strong>作るための考え方として読んでみてください。要件定義そのものの基本は、<a href="/column/requirements-definition-tips">要件定義とは？非エンジニアでも失敗しない3つのコツ</a>で解説しています。</p>
+
+          <h2 id="sec-2">2. AIが下書きできる資料と、人が確かめること</h2>
+          <p>AIは、打ち合わせのメモや録音の文字起こしを読んで、資料の形に整えるのが得意です。主な資料と、人の役割は次のとおりです。</p><div class="article-table-wrapper"><table class="article-table"><thead><tr><th>資料</th><th>中身</th><th>AIがすること</th><th>人が確かめること</th></tr></thead><tbody><tr><td><strong>要件定義書</strong></td><td>作る目的と、必要な機能の一覧</td><td>打ち合わせの話を、項目ごとに整理する</td><td>目的と優先順位が合っているか</td></tr><tr><td><strong>画面の一覧と流れ</strong></td><td>どんな画面があり、どう移るか</td><td>機能から画面を洗い出し、試しの画面も作る</td><td>使う人が迷わないか</td></tr><tr><td><strong>データの項目表</strong></td><td>保存する情報（名前、日付、金額など）</td><td>画面から必要な項目を拾い出す</td><td>実際の帳票や台帳と合っているか</td></tr><tr><td><strong>動作確認の項目表</strong></td><td>何をすれば正しく動いたと言えるか</td><td>機能ごとに確認の手順を書き出す</td><td>珍しいケースが抜けていないか</td></tr><tr><td><strong>見積もりの内訳</strong></td><td>機能ごとの作業の量</td><td>機能を細かく分けて並べる</td><td>削れる機能がないか</td></tr></tbody></table></div><p>どの資料も、AIの出力は<strong>「下書き」</strong>です。人が読んで直すことで、初めて使える資料になります。資料の種類の違いは、<a href="/column/basic-vs-detailed-design">基本設計と詳細設計の違い</a>も参考になります。</p>
+
+          <h2 id="sec-3">3. AIに任せず、人が決めること</h2>
+          <p>AIは整理や書き出しは速いですが、<strong>事業の判断</strong>はできません。次のことは、発注者と開発会社の人が決めます。</p><ul><li><strong>目的と優先順位</strong>：何のために作り、どの機能から作るか</li><li><strong>作らないもの</strong>：最初の版では入れない機能</li><li><strong>予算と期限</strong>：いくらで、いつまでに使い始めたいか</li><li><strong>守るべき決まり</strong>：個人情報やお金の扱い、業界の決まり</li><li><strong>最終的な承認</strong>：資料の内容で作ってよいかの判断</li></ul><p>特に気をつけたいのは、AIが<strong>話に出なかったことを補ってしまう</strong>点です。たとえば「会員登録」とだけ伝えると、AIはパスワードの再設定や退会の機能まで書き足すことがあります。便利な反面、頼んでいない機能が増える原因にもなります。足された項目は、必要かどうかを一つずつ決めましょう。</p>
+
+          <h2 id="sec-4">4. 設計書からAIが実装するまでの流れ</h2>
+          <p>上流工程をAIで進める良さは、資料づくりの速さだけではありません。<strong>できた設計書が、そのままAIへの作業の指示書になる</strong>ことです。全体の流れは次の6段階です。</p><ol><li><strong>聞き取り</strong>：作りたいもの、困っていること、使う人を話し合う</li><li><strong>AIが資料の案を作る</strong>：打ち合わせの内容から、要件定義書や画面の一覧を下書きする</li><li><strong>読み合わせて合意する</strong>：発注者と開発会社が資料を確認し、直して確定する</li><li><strong>AIが設計書を見ながら実装する</strong>：プログラムを書く作業をAIが行い、人が中身を確認する</li><li><strong>設計書と照らして確認する</strong>：動作確認の項目表に沿って、正しく動くかを確かめる</li><li><strong>変更は設計書から直す</strong>：仕様が変わったら、先に資料を直し、AIに作り直させる</li></ol><p>昔は、資料と実物がだんだんずれていくことがよくありました。資料を直す手間が大きかったからです。AIなら資料の書き換えも速いので、<strong>資料と実物をそろえたまま</strong>進められます。実装の部分をもっと詳しく知りたい方は、<a href="/column/096-ai-driven-development-claude-code-explained">AI駆動開発とは？</a>をご覧ください。</p>
+
+          <h2 id="sec-5">5. 費用と期間にどう効くか</h2>
+          <p>資料づくりの時間が縮むと、その分だけ<strong>作り始めるまでが早く</strong>なります。読み合わせで早めにずれに気づけるので、作り直しも減ります。資料づくりから実装までの範囲と、Ill（イル）株式会社の目安は次のとおりです。</p><div class="article-table-wrapper"><table class="article-table"><thead><tr><th>規模</th><th>そろえる資料と作る範囲</th><th>Ill（イル）株式会社の目安</th></tr></thead><tbody><tr><td><strong>小さな形（MVP）</strong></td><td>要件のメモと画面の一覧をそろえ、主な機能だけを作る</td><td>10万〜100万円・数日〜数週間</td></tr><tr><td><strong>標準規模</strong></td><td>要件定義書・データの項目表・動作確認の項目表をそろえ、管理画面まで作る</td><td>100万〜300万円（目安）・約1〜2ヶ月</td></tr><tr><td><strong>大きな形</strong></td><td>他のシステムとのつなぎこみや、細かい権限を含む資料一式と開発</td><td>要件により個別見積もり</td></tr></tbody></table></div><p>なお、AIを使えば必ず何割安くなる、という決まった数字はありません。効き方は、決めることの多さや、確認の速さで変わります。発注者の返事が早いほど期間は縮みます。詳しくは<a href="/column/185-client-quick-decisions-shorten-ai-development">発注者の確認と判断の速さが決め手になる</a>で解説しています。</p>
+
+          <h2 id="sec-6">6. 依頼する前のチェックリスト</h2>
+          <div class="checklist-box"><ul><li><strong>資料も納品物に入るか</strong>：要件定義書や設計書を受け取れるか確認する</li><li><strong>読み合わせの場があるか</strong>：AIの下書きを、人と一緒に確認する時間があるか</li><li><strong>変更時に資料も直すか</strong>：仕様が変わったとき、設計書も更新してもらえるか</li><li><strong>預ける情報の扱い</strong>：打ち合わせの録音や資料を、AIにどう扱わせるか</li><li><strong>見本の資料を用意したか</strong>：今使っている帳票や画面の写真があると、下書きの精度が上がる</li></ul></div><p>手元の見本があると、AIの下書きはぐっと正確になります。用意のしかたは、<a href="/column/175-sample-data-speeds-up-ai-driven-development">本物に近い見本のデータを渡して、AI駆動開発を早く正確に進める</a>を参考にしてください。依頼の前に自分で考えを整理したいときは、<a href="/column/113-ai-consult-idea-to-requirements-before-order">AIにアイデアを相談して、依頼前の要件を整理する方法</a>も役立ちます。</p>
+
+          <h2 id="sec-7">7. 進め方</h2>
+          <p>まずは、<strong>作りたいものを紙1枚に</strong>書き出してみましょう。誰が使うか、何に困っているか、最初に欲しい機能を3つ書くだけで十分です。</p><p>ご相談いただく<strong>Ill（イル）株式会社</strong>では、日本側で要件の整理と品質の確認を行い、ベトナムのオフショアチームが実装します。開発にはAI（Claude Code）を使います。目安は、MVPが10万〜100万円（数日〜数週間）、標準規模が100万〜300万円（目安・約1〜2ヶ月）で、それ以上は要件に応じた個別見積もりです。月額数万円からの継続保守プランもあります（条件は個別にご案内します）。</p>
+
+          <h2 id="sec-8">用語かんたん解説</h2>
+          <ul><li>上流工程：作り始める前に、何を作るかを決めて資料にする段階</li><li>要件定義書：作る目的と、必要な機能をまとめた資料</li><li>設計書：画面やデータの形など、作り方を具体的に決めた資料</li><li>実装：設計に沿って、実際にプログラムを書くこと</li><li>文字起こし：録音した話し言葉を、文章に書き出したもの</li><li>MVP：まず試すための、必要最小限の機能だけを持った最初の版</li></ul><p>まずは、<strong>直近の打ち合わせのメモ</strong>を一つ用意して、資料の形に整えるところから始めてみましょう。</p>
+
+          <h2 id="section-faq">よくある質問</h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <h3>AIが作った要件定義書を、そのまま契約の資料に使えますか？</h3>
+              <p>そのままは、おすすめしません。AIは、話に出なかったことを、もっともらしく補うことがあります。発注者と開発会社が読み合わせ、直したものを正式な資料にしましょう。</p>
+            </div>
+            <div class="faq-item">
+              <h3>打ち合わせの録音をAIに渡しても大丈夫ですか？</h3>
+              <p>使うAIサービスが、預けた情報をどう扱うかを先に確認しましょう。お客様の名前や取引の条件が出てくる場合は、その部分を外してから渡す方法もあります。</p>
+            </div>
+            <div class="faq-item">
+              <h3>作っている途中で仕様が変わったら、資料はどうなりますか？</h3>
+              <p>先に設計書を直し、そのあとでAIに作り直させるのが基本です。AIに直させれば、資料の書き換えも短時間で済みます。資料と実物がずれないので、あとから見返しても迷いません。</p>
+            </div>
+          </div>
+
+          <!-- Eye-catching Bottom CTA Banner -->
+          <div class="article-bottom-cta">
+            <div class="cta-badge">
+              <span class="badge-dot"></span>無料相談・相見積もり歓迎
+            </div>
+            <h3 class="cta-title">システム開発・AI導入の無料相談・概算見積もり</h3>
+            <p class="cta-desc">
+              不要な機能を削ぎ落とす「ミニマル設計」で、高品質な開発を適正価格で実現します。
+            </p>
+            <div class="cta-check-pills">
+              <span class="cta-check-pill">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                他社見積もりの妥当性診断
+              </span>
+              <span class="cta-check-pill">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                最短即日の概算提示
+              </span>
+              <span class="cta-check-pill">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                仕様変更に強いアジャイル
+              </span>
+            </div>
+            <div class="cta-buttons">
+              <a href="../#contact" class="btn btn-primary btn-cta-primary">
+                無料相談・見積もりを依頼する <span class="arrow">→</span>
+              </a>
+            </div>
+            <p class="cta-microcopy">
+              <span>🔒</span> オンライン相談対応・無理な営業は一切いたしません
+            </p>
+          </div>
+
+        </main>
+
+        <aside class="sidebar">
+          <div class="sidebar-box glass-card author-profile">
+            <div class="author-avatar">Ill</div>
+            <h3 class="author-name">Ill inc. 編集部</h3>
+            <p class="author-role">Ill（イル）株式会社 編集部</p>
+            <p class="author-bio">
+              Ill（イル）株式会社の編集部です。Claude Codeを使ったAI駆動開発と、ベトナムのオフショア開発チームを組み合わせ、新規開発（Web・iOS/Android）の進め方と費用の考え方を発信しています。MVPは10万〜100万円・数日〜数週間から。
+              <a href="/#profile">会社概要を見る</a>
+            </p>
+          </div>
+
+          <div class="sidebar-box glass-card">
+            <h3 class="sidebar-title">最近のコラム</h3>
+            <ul class="related-list">
+              <li class="related-item">
+                <a href="/column/216-ai-requirements-design-docs-to-implementation">
+                  <span class="related-item-date">2026.12.29</span>
+                  <span class="related-item-title">要件定義と設計書づくりをAIで速く進める｜設計からAIが実装するまでの流れと、人が決めること</span>
+                </a>
+              </li>
+              <li class="related-item">
+                <a href="/column/215-ai-vulnerability-check-auto-fix">
+                  <span class="related-item-date">2026.12.25</span>
+                  <span class="related-item-title">脆弱性対策をAIで自動化する｜発見から修正案・反映まで、人の確認つきで回す仕組み</span>
+                </a>
+              </li>
+              <li class="related-item">
+                <a href="/column/193-switch-development-company-handover">
+                  <span class="related-item-date">2026.12.25</span>
+                  <span class="related-item-title">開発会社の変更と引き継ぎの手順｜他社が作ったシステムを直す前の確認</span>
+                </a>
+              </li>
+              <li class="related-item">
+                <a href="/column/192-video-call-online-consultation-app-cost">
+                  <span class="related-item-date">2026.12.22</span>
+                  <span class="related-item-title">ビデオ通話アプリの開発費用｜オンライン相談・レッスンの予約と決済を作る方法</span>
+                </a>
+              </li>
+              <li class="related-item">
+                <a href="/column/191-job-posting-site-development-cost">
+                  <span class="related-item-date">2026.12.18</span>
+                  <span class="related-item-title">求人サイト制作の費用相場｜自社の採用サイトと求人マッチングの違いと作り方</span>
+                </a>
+              </li>
+          </ul>
+          </div>
+
+          <div class="sidebar-box glass-card sidebar-cta">
+            <div class="sidebar-cta-badge">
+              <span class="badge-dot"></span>無料相談・相見積もり歓迎
+            </div>
+            <h3 class="sidebar-cta-title">
+              システム開発・AI導入の<br>
+              <span class="cta-highlight">無料相談・概算見積もり</span>
+            </h3>
+            <ul class="sidebar-cta-points">
+              <li class="sidebar-cta-point">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>開発費を最大50%以上削減</span>
+              </li>
+              <li class="sidebar-cta-point">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>他社見積もりの妥当性診断</span>
+              </li>
+              <li class="sidebar-cta-point">
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>最短即日の概算見積もり提示</span>
+              </li>
+            </ul>
+            <a href="../#contact" class="btn sidebar-cta-btn">
+              無料相談・見積もりを依頼する <span class="arrow">→</span>
+            </a>
+            <span class="sidebar-cta-note">🔒 オンライン相談対応・無理な営業なし</span>
+          </div>
+        </aside>
+      </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../" class="logo footer-logo">
+            <div class="logo-icon">
+              <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+              </svg>
+            </div>
+            <div class="logo-text">ILL<span>INC.</span></div>
+          </a>
+          <p class="footer-desc">
+            システム開発、インフラ構築、DX支援から生成AI戦略まで。本質価値にフォーカスし、スピーディーかつミニマルな設計でお客様の変革を実現します。
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="footer-list-title">Corporate</h4>
+            <ul class="footer-list">
+              <li><a href="../#hero" class="footer-link">ホーム</a></li>
+              <li><a href="../#concept" class="footer-link">理念</a></li>
+              <li><a href="../#services" class="footer-link">事業紹介</a></li>
+              <li><a href="../cases/" class="footer-link">事例</a></li>
+              <li><a href="../#offshore" class="footer-link">グローバル開発</a></li>
+              <li><a href="./" class="footer-link">コラム</a></li>
+              <li><a href="../#profile" class="footer-link">会社概要</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-list-title">Services</h4>
+            <ul class="footer-list">
+              <li><a href="../#services" class="footer-link">システム・アプリ受託開発</a></li>
+              <li><a href="../#services" class="footer-link">生成AI導入・開発</a></li>
+              <li><a href="../#services" class="footer-link">DX / AIX支援</a></li>
+              <li><a href="../#services" class="footer-link">HP・LP制作</a></li>
+              <li><a href="../#services" class="footer-link">ITコンサルティング</a></li>
+              <li><a href="../#services" class="footer-link">インフラ構築・移行</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Ill inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="../script.js?v=65"></script>
+  <button class="theme-switch-btn" id="theme-switch" aria-label="テーマ切り替え">
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+</body>
+</html>
