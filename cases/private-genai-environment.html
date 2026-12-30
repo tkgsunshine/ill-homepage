@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude） | 開発実績 | Ill inc.</title>
+  <meta name="description" content="IT企業のお客様に、社内データをAIのメーカー（Anthropic）に送らずに生成AIを使える会社専用の環境を、AWS（Amazon Bedrock）とClaudeで作った事例。社内文書を探して答えるチャットや、議事録などの文書を作る機能を、IT知識がなくても分かるように紹介します。">
+  <meta name="keywords" content="生成AI セキュア 環境,社内データ AI 学習されない,Amazon Bedrock Claude,Azure OpenAI 構築,生成AI 情報漏洩 対策,Ill inc.">
+  <meta name="author" content="Ill inc.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ill-inc.net/cases/private-genai-environment">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude） | 開発実績 | Ill inc.">
+  <meta property="og:description" content="IT企業のお客様に、社内データをAIのメーカー（Anthropic）に送らずに生成AIを使える会社専用の環境を、AWS（Amazon Bedrock）とClaudeで作った事例。社内文書を探して答えるチャットや、議事録などの文書を作る機能を、IT知識がなくても分かるように紹介します。">
+  <meta property="og:url" content="https://www.ill-inc.net/cases/private-genai-environment">
+  <meta property="og:site_name" content="Ill inc.">
+  <meta property="og:image" content="https://www.ill-inc.net/illust_case_private_genai_v1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude） | 開発実績 | Ill inc.">
+  <meta name="twitter:description" content="IT企業のお客様に、社内データをAIのメーカー（Anthropic）に送らずに生成AIを使える会社専用の環境を、AWS（Amazon Bedrock）とClaudeで作った事例。社内文書を探して答えるチャットや、議事録などの文書を作る機能を、IT知識がなくても分かるように紹介します。">
+  <meta name="twitter:image" content="https://www.ill-inc.net/illust_case_private_genai_v1.webp">
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  
+  <!-- CSS Stylesheet -->
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../style.css?v=66">
+  <link rel="stylesheet" href="cases.css?v=3">
+
+  <!-- JSON-LD Structured Data (BlogPosting, BreadcrumbList, FAQPage) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude）",
+      "description": "IT企業のお客様に、社内データをAIのメーカー（Anthropic）に送らずに生成AIを使える会社専用の環境を、AWS（Amazon Bedrock）とClaudeで作った事例。社内文書を探して答えるチャットや、議事録などの文書を作る機能を、IT知識がなくても分かるように紹介します。",
+      "image": "https://www.ill-inc.net/illust_case_private_genai_v1.webp",
+      "author": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ill（イル）株式会社",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.ill-inc.net/logo-icon.png"
+        }
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.ill-inc.net/cases/private-genai-environment"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ill-inc.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "開発実績・導入事例",
+          "item": "https://www.ill-inc.net/cases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude）",
+          "item": "https://www.ill-inc.net/cases/private-genai-environment"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "ChatGPTやClaudeの法人向けプランとは、何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "法人向けプランも、入力が学習に使われない点は同じです。ただしデータはAIのメーカーに届きます。今回の形は、データが会社専用のクラウド環境の中で処理され、AIのメーカーには届かない点が違います。"}},
+        {"@type": "Question", "name": "専用環境を作るには、AmazonやMicrosoftと大きな契約が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要ありません。ふつうのクラウドのアカウントで始められ、AIの料金は使った分だけです。最初は少人数で試し、効果を見てから広げられます。"}},
+        {"@type": "Question", "name": "専用環境の中なら、どんな情報を入れても安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "外のAIサービスに比べて、情報が届く範囲はずっと狭くなります。それでも、使える人の管理や入れてよい情報の決まりは必要です。設定と社内ルールをセットで用意します。"}}
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- Speculation Rules for Instant Navigation -->
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/*#*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics（アクセス計測） -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="theme-light cases-page">
+
+  <!-- Background Orbs Container -->
+  <div class="secondary-orbs"></div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="../" class="logo" id="logo">
+        <div class="logo-icon">
+          <!-- Stylized III / Ill Logo with Gradients -->
+          <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--color-pink)" />
+                <stop offset="0.5" stop-color="var(--color-purple)" />
+                <stop offset="1" stop-color="var(--color-cyan)" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+            <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+          </svg>
+        </div>
+        <div class="logo-text">
+          ILL<span>INC.</span>
+        </div>
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="nav" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="../#hero" class="nav-link">ホーム</a></li>
+          <li><a href="../#concept" class="nav-link">理念</a></li>
+          <li><a href="../#services" class="nav-link">事業紹介</a></li>
+          <li><a href="./" class="nav-link active">事例</a></li>
+          <li><a href="../#offshore" class="nav-link">グローバル開発</a></li>
+          <li><a href="../column/" class="nav-link">コラム</a></li>
+          <li><a href="../#profile" class="nav-link">会社概要</a></li>
+        </ul>
+        <a href="../#contact" class="btn btn-secondary">お問い合わせ</a>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く">
+        <span class="menu-toggle-lines"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BREADCRUMBS & ARTICLE SECTION -->
+  <section class="section" style="padding-top: 12rem;">
+    <div class="container">
+      <div class="breadcrumbs" style="margin-bottom: 4rem;">
+        <span class="breadcrumb-item"><a href="../">Home</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item"><a href="./">開発実績・導入事例</a></span>
+        <span class="breadcrumb-separator">></span>
+        <span class="breadcrumb-item">社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude）</span>
+      </div>
+
+      <article class="glass-card case-detail-card">
+        <div class="case-detail-banner">
+          <img src="../illust_case_private_genai_v1.webp" alt="社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude）" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0;" loading="lazy" decoding="async" width="800" height="450">
+          <span class="column-card-badge" style="position: absolute; top: 20px; left: 20px; z-index: 10;">生成AI・AIX / セキュリティ</span>
+        </div>
+
+        <div class="case-detail-content">
+          <h1 class="case-detail-title">
+            社内データを外に出さずに、社内文書の検索や議事録づくりをAIに任せる専用環境（AWS×Claude）
+          </h1>
+
+          <div class="case-detail-tags">
+            <span class="tech-badge">AWS</span><span class="tech-badge">Amazon Bedrock</span><span class="tech-badge">Claude</span><span class="tech-badge">社内文書の検索（RAG）</span><span class="tech-badge">文書・議事録の作成</span>
+          </div>
+
+          <div class="case-facts">
+            <div class="case-facts-grid">
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">クライアント業種</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">IT業界</span></div>
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">使ったAI・クラウド</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">Claude（AWSの「Amazon Bedrock」の中で利用）</span></div>
+              <div><span style="font-size: 1.2rem; color: var(--color-cyan); font-weight: 700; display: block; margin-bottom: 0.4rem;">提供スコープ</span><span style="font-size: 1.45rem; color: var(--color-text-primary); font-weight: 600;">会社専用のAI環境（AWS）の設計・構築、データを守る設定、社内文書を探して答えるチャットと文書作成の機能の開発</span></div>
+            </div>
+          </div>
+
+          <div class="case-detail-grid">
+            <div style="padding: 2rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.3); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: #10B981; display: block; margin-bottom: 0.5rem;">結論・要点</span>
+              <p style="font-size: 1.5rem; line-height: 1.8; margin: 0; color: var(--color-text-primary);">IT業界のお客様に、AWS（Amazonのクラウド）の中だけでAIのClaudeを動かす、会社専用のAI環境を作りました。社内の資料や質問は、AIのメーカーであるAnthropicには届かず、学習にも使われません。この環境の上に、社内文書を探して答えるチャットと、議事録などの文書を作る機能を作りました。</p>
+            </div>
+            <div style="margin-top:3rem;padding:2rem;background:rgba(148,163,184,0.1);border-radius:1.2rem;"><span style="font-size:1.5rem;font-weight:700;display:block;margin-bottom:.4rem;">図：社内データがどこまで届くか</span><div style="display:flex;flex-wrap:wrap;gap:1.6rem;"><div style="margin-top:2rem;padding:1.6rem 1.8rem;background:#fff;border:2px solid #CBD5E1;border-radius:1.2rem;flex:1 1 280px;"><span style="display:inline-block;background:#94A3B8;color:#fff;font-size:1.2rem;font-weight:700;padding:.2rem 1rem;border-radius:999px;margin-bottom:.8rem;">よくある使い方：AIのメーカーのサービスに直接送る</span><div style="display:flex;flex-wrap:wrap;gap:.5rem;"><div style="flex:1 1 90px;min-width:84px;background:#64748B14;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">社員</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;">質問と社内資料</div></div><span style="color:#94a3b8;font-size:1.6rem;align-self:center;">▶</span><div style="flex:1 1 90px;min-width:84px;background:#64748B14;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">インターネット</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;"></div></div><span style="color:#94a3b8;font-size:1.6rem;align-self:center;">▶</span><div style="flex:1 1 90px;min-width:84px;background:#64748B14;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">AIのメーカー</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;">海外の会社のサーバー</div></div></div><p style="font-size:1.25rem;color:#475569;margin:.8rem 0 0;line-height:1.6;">データはAIのメーカーに届きます。学習に使うかどうかは、サービスや設定によって違います。</p></div><div style="margin-top:2rem;padding:1.6rem 1.8rem;background:#fff;border:2px solid #10B981;border-radius:1.2rem;flex:1 1 280px;"><span style="display:inline-block;background:#10B981;color:#fff;font-size:1.2rem;font-weight:700;padding:.2rem 1rem;border-radius:999px;margin-bottom:.8rem;">今回の形：会社専用の環境の中でAIを動かす</span><div style="display:flex;flex-wrap:wrap;gap:.5rem;"><div style="flex:1 1 90px;min-width:84px;background:#10B98114;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">社員</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;">質問と社内資料</div></div><span style="color:#94a3b8;font-size:1.6rem;align-self:center;">▶</span><div style="flex:1 1 90px;min-width:84px;background:#10B98114;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">会社専用の環境</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;">AWSの中</div></div><span style="color:#94a3b8;font-size:1.6rem;align-self:center;">▶</span><div style="flex:1 1 90px;min-width:84px;background:#10B98114;border-radius:.8rem;padding:.8rem .6rem;text-align:center;"><div style="font-size:1.3rem;font-weight:700;color:#0f172a;">AI</div><div style="font-size:1.1rem;color:#475569;margin-top:.2rem;line-height:1.4;">同じ環境の中で答える</div></div></div><p style="font-size:1.25rem;color:#475569;margin:.8rem 0 0;line-height:1.6;">データは会社専用の環境の中で処理されます。<strong>AIのメーカー（Anthropic）には届かず、学習にも使われません。</strong></p></div></div></div>
+            <div id="sec-1">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">1. 困りごと：社内データを、ふつうのAIチャットに入れられない</h2>
+              <div class="case-detail-text"><p>お客様はIT業界の会社です。生成AIで仕事を楽にしたい一方で、社内の資料やお客様の情報を、外のAIサービスに入れることには不安がありました。</p><ul class="case-detail-list"><li><strong>情報がどこへ行くのか分からない</strong>: 入れた文章が、AIの会社に保存されたり、学習に使われたりしないか心配。</li><li><strong>社内のルールで使えない</strong>: 「社外のAIに社内情報を入れてはいけない」という決まりがあり、便利でも使えない。</li><li><strong>社員が勝手に使い始める心配</strong>: 禁止するだけだと、個人のアカウントでこっそり使われ、かえって危ない。</li></ul></div>
+            </div><div id="sec-2">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">2. やったこと：会社専用のクラウド環境の中で、AIを動かす</h2>
+              <div class="case-detail-text"><p>Ill（イル）株式会社は、お客様の会社専用の環境を、AWS（Amazonのクラウド）の「Amazon Bedrock（ベッドロック）」というサービスの中に作りました。AIは、この環境の中で動きます。</p><p>たとえるなら、<strong>外のお店に書類を持ち込むのではなく、社内に専門家を呼んで、社内の会議室の中だけで仕事をしてもらう</strong>形です。書類は会議室から出ません。</p><p>AIの使い方には、大きく3つの形があります。データがどこまで届くかが違います。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:560px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">使い方</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">社内データが届く先</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">学習に使われるか</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>個人向けのAIチャット</strong>（無料版など）</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AIのメーカー</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">設定によっては使われる</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>AIのメーカーと直接契約する法人向けの仕組み（API）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AIのメーカー（決まった期間だけ保存される場合あり）</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">使われない（法人向けの規約）</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>クラウドの会社専用環境の中で使う</strong>（今回の形）</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">自社の環境の中だけ。AIのメーカーには届かない</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">使われない</td></tr></tbody></table></div><p>3つめの形では、AIはクラウドの会社（AmazonやMicrosoft）が自分の設備の中で動かしています。AIのメーカーは、お客様の入力や答えを見ることができません。これは各クラウドの公式の説明に書かれています（2026年12月時点）。</p></div>
+            </div><div id="sec-3">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">3. AWSの中で使うサービス</h2>
+              <div class="case-detail-text"><p>AWSには、たくさんのサービスがあります。今回のような専用環境では、主に次のサービスを組み合わせます。部品を組み合わせて、社内専用の「AIの部屋」を作るイメージです。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:560px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">サービス</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">役割（たとえ）</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">この環境でしていること</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>Amazon Bedrock（ベッドロック）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AIを呼ぶ窓口</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AWSの中でClaudeを動かし、質問に答えたり文書を作ったりする</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>Amazon S3（エススリー）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">社内の書類棚</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AIに読ませる社内の文書やドキュメントを、会社専用の場所に置いておく</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>Bedrockのナレッジベース</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">書類棚の索引</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">書類棚の文書を、AIが探しやすい形に整理し、質問に関係する部分を見つける</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>ログインの仕組み（Amazon Cognitoなど）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">入館証</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">会社のアカウントを持つ社員だけが使えるようにする</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>AWS CloudTrail（クラウドトレイル）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">入退室の記録</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">誰が、いつ、何を使ったかの記録を、会社専用の環境の中に残す</td></tr></tbody></table></div><p>どのサービスも、お客様の会社のAWSアカウントの中で動きます。実際の組み合わせは、会社の規模や、今使っている仕組みに合わせて決めます。</p></div>
+            </div><div id="sec-4">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">4. 契約とお金の流れ：AWSとはお客様が直接、Illとは開発の契約</h2>
+              <div class="case-detail-text"><p>だれと、どんな契約を結ぶのかを整理します。ポイントは、<strong>AWSのアカウントも、社内データも、お客様の会社のもの</strong>だということです。</p><div style="margin:2rem 0;padding:2rem;background:rgba(148,163,184,0.1);border-radius:1.2rem;"><span style="font-size:1.5rem;font-weight:700;display:block;margin-bottom:1rem;">図：契約から使い始めるまでの流れ</span><div style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:stretch;"><div style="flex:1 1 110px;min-width:110px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.1rem .7rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">1. お客様</span><div style="font-size:1.4rem;font-weight:700;color:#0f172a;">AWSのアカウントを用意</div><div style="font-size:1.15rem;color:#475569;margin-top:.4rem;line-height:1.5;">会社名義で作る。契約と支払いはお客様とAWSの間</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 110px;min-width:110px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.1rem .7rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">2. お客様</span><div style="font-size:1.4rem;font-weight:700;color:#0f172a;">Claudeを使えるようにする</div><div style="font-size:1.15rem;color:#475569;margin-top:.4rem;line-height:1.5;">AWSの画面で利用を始める。Anthropicとの別の契約は不要</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 110px;min-width:110px;background:#fff;border:2px solid #8B5CF6;border-radius:1.2rem;padding:1.1rem .7rem;text-align:center;"><span style="display:inline-block;background:#8B5CF6;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">3. Ill</span><div style="font-size:1.4rem;font-weight:700;color:#0f172a;">必要な権限だけ受け取る</div><div style="font-size:1.15rem;color:#475569;margin-top:.4rem;line-height:1.5;">お客様のAWSの中で、作業に必要な範囲だけの権限をもらう</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 110px;min-width:110px;background:#fff;border:2px solid #8B5CF6;border-radius:1.2rem;padding:1.1rem .7rem;text-align:center;"><span style="display:inline-block;background:#8B5CF6;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">4. Ill</span><div style="font-size:1.4rem;font-weight:700;color:#0f172a;">環境と機能を作る</div><div style="font-size:1.15rem;color:#475569;margin-top:.4rem;line-height:1.5;">専用環境、データを守る設定、チャットと文書作成の機能</div></div><div style="flex:0 0 auto;align-self:center;font-size:2rem;color:#94a3b8;">▶</div><div style="flex:1 1 110px;min-width:110px;background:#fff;border:2px solid #F59E0B;border-radius:1.2rem;padding:1.1rem .7rem;text-align:center;"><span style="display:inline-block;background:#F59E0B;color:#fff;font-size:1.1rem;font-weight:700;padding:.2rem .9rem;border-radius:999px;margin-bottom:.6rem;">5. お客様</span><div style="font-size:1.4rem;font-weight:700;color:#0f172a;">確かめて社内に公開</div><div style="font-size:1.15rem;color:#475569;margin-top:.4rem;line-height:1.5;">少人数で試してから、社員に広げる</div></div></div></div><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:560px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">契約</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">だれとだれ</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">支払うもの</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>AWSの利用</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">お客様 と AWS</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AWSのサービスとAI（Claude）の利用料。使った分だけ、AWSからの請求にまとめて届く</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>Anthropic（Claudeのメーカー）</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">別の契約は不要</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">AWSの利用料に含まれる。AWSの規約の中で使う</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>環境づくりと機能の開発</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">お客様 と Ill（イル）株式会社</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">開発費（内容により個別にお見積もり）。必要に応じて保守も</td></tr></tbody></table></div><p>Ill（イル）株式会社は、お客様のAWSの中で、作業に必要な範囲だけの権限をもらって作ります。作業が終われば、権限は外せます。AIの利用料は、<strong>お客様がAWSに直接払う</strong>形です。</p><p>なお、Claudeの古い型を使う場合は、最初に一度だけ、AWSの画面で使い道を書いて送る手続きがあります（2026年12月時点）。</p></div>
+            </div><div id="sec-5">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">5. 専用環境で押さえる、安全のための設定</h2>
+              <div class="case-detail-text"><ol class="case-detail-list" style="padding-left:2rem;"><li><strong>データを処理する場所を日本に決める</strong>: AIが動く地域を指定し、データが知らない国で処理されないようにします。</li><li><strong>入力した内容を残さない設定にする</strong>: クラウド側に、質問や答えをできるだけ保存しない設定を選びます。どこまで残さないかは、使うAIの種類で変わるので、契約前に確かめます。</li><li><strong>使える人を決める</strong>: 会社のアカウントでログインした人だけが使えるようにし、部署ごとに見られる資料を分けます。</li><li><strong>使った記録は自社の中に残す</strong>: 誰がいつ使ったかの記録は、外ではなく会社専用の環境の中に残します。</li></ol><p>ただし、どんな仕組みでも「絶対に安全」とは言えません。<strong>社員が入れてよい情報の決まりを作ることと、使い方の記録をときどき見直すこと</strong>も、あわせて大切です。</p></div>
+            </div><div id="sec-6">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">6. 専用環境の上に作ったもの</h2>
+              <div class="case-detail-text"><p>専用環境ができただけでは、社員はまだ使えません。そこで、毎日の仕事で使える機能を、この環境の上に2つ作りました。どちらも、社内データは専用環境の外に出ません。</p><div style="overflow-x:auto;margin:1.6rem 0;"><table style="width:100%;border-collapse:collapse;min-width:560px;"><thead><tr><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">機能</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">社員の頼み方の例</th><th style="text-align:left;padding:1rem 1.2rem;border-bottom:2px solid rgba(56,189,248,.4);font-size:1.35rem;">AIがすること</th></tr></thead><tbody><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>社内文書を探して答えるチャット</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">「経費精算の締め日はいつ？」「A案件の仕様書で、ログインの決まりはどうなってる？」</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">社内の文書やドキュメントの中から関係する部分を探し、それをもとに答える</td></tr><tr><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;"><strong>新しい文書を作る機能</strong></td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">「この会議メモから議事録を作って」「この仕様書をもとに、お客様向けの説明資料のたたきを作って」</td><td style="padding:1rem 1.2rem;border-bottom:1px solid rgba(148,163,184,.3);font-size:1.35rem;vertical-align:top;">社内の文書やメモをもとに、議事録などの新しい文書の下書きを作る</td></tr></tbody></table></div><p>文書を探す機能では、AIが答えと一緒に<strong>どの資料のどこを見たか</strong>を示します。AIはもっともらしく間違えることがあるので、元の資料をすぐ確かめられるようにしています。作った文書も、最後は人が読んで直してから使う前提です。</p></div>
+            </div><div id="sec-7">
+              <h2 class="case-detail-section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">7. 中小企業や新しい事業でも使える形にする</h2>
+              <div class="case-detail-text"><p>専用環境と聞くと、大企業向けの大がかりな仕組みに思えるかもしれません。実際には、クラウドの契約と設定を中心に、小さく始められます。AIの料金は使った分だけなので、最初は少人数で試し、効果を見てから広げられます。</p><p>中小企業の担当者の方も、新しい事業を始める方も、「社内データを守りながらAIを使う」土台は同じです。Ill（イル）株式会社は、AIを使った開発（Claude Code）とベトナムの開発チームを組み合わせ、試作品（MVP）を10万〜100万円・数日〜数週間から作っています（内容により個別にお見積もりします）。</p></div>
+            </div>
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(148,163,184,0.1); border-radius: 1rem;"><span style="font-size: 1.3rem; font-weight: 700; color: var(--color-cyan); display: block; margin-bottom: 1rem;">用語かんたん解説</span><dl style="margin:0;"><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">生成AI</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">文章や答えを作ってくれるAIです。ClaudeやChatGPTなどがあります。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">Anthropic（アンソロピック）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AIのClaude（クロード）を作っている会社（メーカー）です。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">クラウド</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">インターネットの向こうにあるコンピューターを借りて使う仕組みです。AmazonのAWSや、MicrosoftのAzureが有名です。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">Amazon Bedrock（ベッドロック）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AWSの中で、ClaudeなどのAIを使えるサービスです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">RAG（ラグ）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AIが答える前に、社内の文書から関係する部分を探し、それをもとに答える仕組みです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">AWSアカウント</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">AWSを使うための、会社ごとの契約の単位です。中に作ったものやデータは、その会社のものです。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">API（エーピーアイ）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">システムからAIを呼び出すための入り口です。画面ではなく、プログラムからAIを使うときに使います。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">学習に使う</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">入力した文章を、AIを賢くするための材料にすることです。学習に使われると、ほかの人への答えに似た内容が出てしまう心配があります。</dd><dt style="font-size:1.4rem;font-weight:700;margin-top:0.8rem;">MVP（エムブイピー）</dt><dd style="font-size:1.4rem;line-height:1.8;margin:0.2rem 0 0;">最低限の機能だけで作る「試作品」のことです。</dd></dl></div>
+            <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1);">
+              <h3 class="case-detail-section-title">よくある質問（FAQ）</h3>
+              <div class="faq-container">
+                <div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. ChatGPTやClaudeの法人向けプランとは、何が違いますか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 法人向けプランも、入力が学習に使われない点は同じです。ただしデータはAIのメーカーに届きます。今回の形は、データが会社専用のクラウド環境の中で処理され、AIのメーカーには届かない点が違います。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. 専用環境を作るには、AmazonやMicrosoftと大きな契約が必要ですか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 必要ありません。ふつうのクラウドのアカウントで始められ、AIの料金は使った分だけです。最初は少人数で試し、効果を見てから広げられます。</p>
+                </div><div class="faq-item">
+                  <h3 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--color-text-primary);">Q. 専用環境の中なら、どんな情報を入れても安全ですか？</h3>
+                  <p style="font-size: 1.45rem; line-height: 1.8; color: var(--color-text-secondary); margin: 0;">A. 外のAIサービスに比べて、情報が届く範囲はずっと狭くなります。それでも、使える人の管理や入れてよい情報の決まりは必要です。設定と社内ルールをセットで用意します。</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 3.5rem; padding: 2rem; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 1rem;">
+              <span style="font-size: 1.2rem; font-weight: 700; color: var(--color-cyan); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.5rem;">RELATED COLUMN</span>
+              <p style="font-size: 1.4rem; color: var(--color-text-secondary); margin-bottom: 1rem;">本事例に関連する生成AIの安全な使い方を解説しています。</p>
+              <a href="../column/enterprise-genai-security" style="font-size: 1.5rem; font-weight: 700; color: #38BDF8; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                👉 企業で生成AIを安全に使うためのポイントを解説したコラム →
+              </a>
+            </div>
+          </div>
+
+          <div class="case-detail-back-container" style="margin-top: 4rem;">
+            <a href="./" class="btn btn-secondary">実績一覧に戻る</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- related-cases:start -->
+      <section class="case-related" aria-labelledby="case-related-title">
+        <div class="case-related-head">
+          <h2 class="case-related-title" id="case-related-title">ほかの事例</h2>
+          <a class="case-related-all" href="./">事例をすべて見る →</a>
+        </div>
+        <ul class="case-related-list">
+          <li><a href="/cases/ai-vulnerability-ops-own-service">
+            <img src="../illust_case_ai_vulnerability_ops.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社内活用 / セキュリティ</span><span class="case-related-name">サービスの弱点（脆弱性）への対応をAIで回し、人間は確認して反映するだけにした自社事例</span></span>
+          </a></li>
+          <li><a href="/cases/freee-invoice-ai-mcp">
+            <img src="../illust_case_freee_invoice_ai_v2.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社内活用 / 経理・書類作成</span><span class="case-related-name">請求書・見積書・納品書づくりをAIに任せ、人は最終確認だけにした自社事例（freee×Claude）</span></span>
+          </a></li>
+          <li><a href="/cases/claude-code-x-auto-posting">
+            <img src="../illust_case_x_auto_posting_v3.webp" alt="" loading="lazy" decoding="async" width="800" height="450">
+            <span class="case-related-body"><span class="case-related-label">AI社内活用 / SNS運用</span><span class="case-related-name">Xの毎日の投稿をAIが用意し、人は承認するだけにした自社事例（Claude×X）</span></span>
+          </a></li>
+        </ul>
+      </section>
+      <!-- related-cases:end -->
+
+      <div class="glass-panel cases-cta" style="margin-top: 6rem;">
+        <h3 class="cases-cta-title">
+          AI駆動開発・MVP開発のご相談・無料お見積もり
+        </h3>
+        <p class="cases-cta-desc">
+          新規Webアプリ・iOS/Androidアプリを、Claude Codeを活用したAI駆動開発とベトナムのオフショアチームで開発します。<br>
+          <span class="gradient-text" style="font-weight: 700;">MVPは10万〜100万円、数日〜数週間から。要件により個別にお見積もりします。</span>
+        </p>
+        <div class="cases-cta-buttons">
+          <a href="../#contact" class="btn btn-primary">無料で相談する</a>
+          <a href="../#services" class="btn btn-secondary">サービス内容を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../" class="logo footer-logo">
+            <div class="logo-icon">
+              <!-- SVG Logo -->
+              <svg width="40" height="30" viewBox="0 0 40 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="17" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+                <rect x="30" y="2" width="6" height="26" rx="3" fill="url(#logo-grad)" />
+              </svg>
+            </div>
+            <div class="logo-text">ILL<span>INC.</span></div>
+          </a>
+          <p class="footer-desc">
+            システム開発、インフラ構築、DX支援から生成AI戦略まで。本質価値にフォーカスし、スピーディーかつミニマルな設計でお客様の変革を実現します。
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h4 class="footer-list-title">Corporate</h4>
+            <ul class="footer-list">
+              <li><a href="../#hero" class="footer-link">ホーム</a></li>
+              <li><a href="../#concept" class="footer-link">理念</a></li>
+              <li><a href="../#services" class="footer-link">事業紹介</a></li>
+              <li><a href="./" class="footer-link">事例</a></li>
+              <li><a href="../#offshore" class="footer-link">グローバル開発</a></li>
+              <li><a href="../column/" class="footer-link">コラム</a></li>
+              <li><a href="../#profile" class="footer-link">会社概要</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-list-title">Services</h4>
+            <ul class="footer-list">
+              <li><a href="../#services" class="footer-link">システム・アプリ受託開発</a></li>
+              <li><a href="../#services" class="footer-link">生成AI導入・開発</a></li>
+              <li><a href="../#services" class="footer-link">DX / AIX支援</a></li>
+              <li><a href="../#services" class="footer-link">HP・LP制作</a></li>
+              <li><a href="../#services" class="footer-link">ITコンサルティング</a></li>
+              <li><a href="../#services" class="footer-link">インフラ構築・移行</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Ill inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client JavaScript -->
+  <script defer src="../script.js?v=65"></script>
+  <!-- Floating Theme Switcher -->
+  <button class="theme-switch-btn" id="theme-switch" aria-label="テーマ切り替え">
+    <!-- Moon Icon for switching to dark theme -->
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <!-- Sun Icon for switching to light theme -->
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+</body>
+</html>
