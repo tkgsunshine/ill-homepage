@@ -469,7 +469,7 @@ BANNER_DATA = {
         "takeaways": ("システム間のデータ自動同期", "SaaS連携による業務効率化", "セキュアな認証・通信設計")
     },
     "autonomous-ai-agents-digital-workers.html": {
-        "lines": ("対話型AIから自律実行型へ", "2026年AIエージェントが変える仕事"),
+        "lines": ("対話型AIから自律実行型へ", "AIエージェントが変える仕事"),
         "theme": "ai",
         "takeaways": ("複数タスクの自律推論・実行", "デジタルワーカーの導入設計", "業務自動化のROI最大化")
     },
@@ -519,7 +519,7 @@ BANNER_DATA = {
         "takeaways": ("定型作業のAIシフト", "人間にしかできないコア価値", "組織のAIリテラシー向上")
     },
     "genai-market-trends-2026.html": {
-        "lines": ("2026年生成AI市場の最新動向と", "企業DXにおけるビジネス適用予測"),
+        "lines": ("生成AI市場の大きな流れと", "自社で使う順番の決め方"),
         "theme": "ai",
         "takeaways": ("マルチモーダル・自律エージェント", "オンプレミスLLMの台頭", "実用化フェーズの投資戦略")
     },
@@ -601,7 +601,7 @@ BANNER_DATA = {
     "llm-providers-comparison.html": {
         "lines": ("OpenAI・Anthropic・Google", "主要LLMベンダーの性能・料金徹底比較"),
         "theme": "ai",
-        "takeaways": ("GPT-4o vs Claude 3.5 vs Gemini", "コンテキスト窓とAPIコスト比較", "用途別（コード・推論・翻訳）最適モデル")
+        "takeaways": ("4社の提供の形の違い", "質・料金・情報の扱いで比べる", "あとから替えられる作り")
     },
     "micro-frontends-architecture.html": {
         "lines": ("大規模Webアプリを分割開発する", "マイクロフロントエンド設計入門"),
